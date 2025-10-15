@@ -10,7 +10,7 @@
 ***
 
 ## Elementi della documentazione
-* [Analisi Dei Requisiti](Analisi_dei_requisiti.md)
+* [Analisi Dei Requisiti](https://github.com/SerpenTaki/key_wallet_app/wiki/Analisi_dei_requisiti)
 * Specifica Tecnica
 * Manuale Utente
 
