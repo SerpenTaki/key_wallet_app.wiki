@@ -36,3 +36,23 @@ Per la scelta del database e del servizio di (Baas) backend as-a-service abbiamo
 ### 2.3.3 Servizi Firebase selezionati
 1. **Firebase Authentication**: In quanto permette di avere una **gestione sicura degli utenti** in modo conforme agli standard di sicurezza attuali, e minimizzare il codice di backend necessario
 2. **Firestore**: è il nostro Database NoSQL orientato ai documenti. È stato scelto per la sua capacità di sincronizzare in tempo reale la sua struttura flessibili che si adatta ai dati dell'applicazione.
+
+## 2.4 Funzionalità del prodotto
+Il prodotto avrà il compito di offrire una piattaforma **self-custodial** per la gestione del **wallet crittografico** e lo **scambio di messaggi crittografati end-to-end** tra wallet di utenti.
+### 2.4.1 Funzionalità chiave
+- **Creazione wallet e generazione chiavi**: il sistema deve consentire all'utente di creare un nuovo wallet crittografico.
+Contestualemente verranno generate una coppia di chiavi:
+  - **Chiave pubblica**: Salvata su [Cloud Firestore](https://firebase.google.com/docs/firestore?hl=it) e utilizzata per cifrare i messaggi.
+  - **Chiave privata**: Salvata in modo sicuro e che non deve essere mai divulgata.
+- **Gestione sicura delle chiavi private**: Le chiavi private sono classificate come dati sensibili e devono essere salvate esclusivamente nello **spazio sicuro del dispositivo mobile** (*KeyStore su Android o Keychain su iOS*).
+- **Accesso alla lista Wallet**: Ogni utente deve poter accedere e visualizzare l'elenco dei wallet da lui gestiti.
+### 2.4.2 Funzionalità di comunicazione
+- **Scambio di messaggi**: L'applicazione deve facilitare lo scambio di messaggi tra gli utenti che possiedono un wallet
+- **Crittografia End-to-End**: Tutte le comunicazioni inviate devono essere cifrate utilizzando la chiave pubblica del destinatario. 
+- **Decrittazione Locale**: il messaggio cifrato ricevuto potrà essere *decrittato* solo dal destinatario, utilizzando la propria chiave privata salvata in sicurezza sul dispositivo.
+### 2.4.3 Funzionalità Qualitative
+- **Interfaccia utente interattiva**: L'applicazione deve garantire un'esperienza d'uso **fluida e intuitiva**. E dovrà essere ottimizzata per il dispositivo mobile.
+- **Compatibilità multi-dispositivo**: La piattaforma deve essere pienamente **disponibile e funzionale** sui dispositivi mobili con sistema operativo **Android** e **iOS** garantendo un'esperienza coerente su entrambe le piattaforme.
+
+## 2.5 Utenti finali
+Gli utenti finali sono definiti come individui che necessitano di una piattaforma **sicura e privata** per la gestione delle proprie risorse crittografiche e per la comunicazione.
