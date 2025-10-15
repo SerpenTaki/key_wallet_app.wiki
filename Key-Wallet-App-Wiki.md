@@ -1,12 +1,16 @@
-# Key Wallet App
-![Key Wallet App logo](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/images/logo.png)
+<div align="center">
+ <div style="display: grid; grid-template-columns: 1fr auto; align-items: center;">
+    <h1>Key Wallet App Wiki</h1>
+    <div style="text-align: right;">
+        <img src="https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/images/logo.png" alt="Key Wallet App Logo"  width="150px" height="150px" />
+    </div>
+</div>
+</div>
 
-## Lista documenti Esterni:
-- Analisi dei requisiti
-- Manuale Utente
-- Specifica Tecnica
-- Glossario
+***
 
-## Contenuti Wiki
--
+## Elementi della documentazione
+* Analisi dei requisiti
+* Specifica Tecnica
+* Manuale Utente
 
