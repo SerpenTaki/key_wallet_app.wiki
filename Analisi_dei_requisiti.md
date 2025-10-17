@@ -79,8 +79,219 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Precondizioni**: L'utente non è registrato nel sistema
 - **Postcondizioni**: L'utente è registrato correttamente nel sistema
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account
-<div align="center">
+- **Inclusioni**: U.C.1.1, U.C.1.2
+- **Estensioni**: U.C.1.3
+
 ![U.C.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1.png)
-*U.C.1 Registrazione*
+<div align="center">
+<i>U.C.1 Registrazione</i>
 </div>
 
+### 3.2.2 U.C.1.1 Inserisci email
+- **Attore**: Utente
+- **Precondizioni**: L'utente non è registrato nel sistema e non ha inserito il campo email
+- **Postcondizioni**: L'utente non registrato ha inserito il campo email
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account inserendo una nuova email per la registrazione
+
+![U.C.1.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1_1.png)
+<div align="center">
+<i>U.C.1.1 Inserisci Email</i>
+</div>
+
+### 3.2.3 U.C.1.2 Inserisci password
+- **Attore**: Utente
+- **Precondizioni**: L'utente non è registrato nel sistema e non ha inserito il campo password
+- **Postcondizioni**: L'utente non registrato ha inserito il campo password
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account inserendo una nuova password per la registrazione
+
+![U.C.1.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1_2.png)
+<div align="center">
+<i>U.C.1.2 Inserisci Password</i>
+</div>
+
+### 3.2.4 U.C.1.3 Visualizza errore durante la registrazione
+- **Attore**: Utente
+- **Precondizioni**: L'utente non è registrato nel sistema
+- **Postcondizioni**: L'utente non registrato rimane non registrato
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account inserendo una nuova email e password per la registrazione ma avviene un errore
+
+![U.C.1.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1_3.png)
+<div align="center">
+<i>U.C.1.3 Visualizza errore durante la registrazione</i>
+</div>
+
+### 3.2.5 U.C.2 Login
+- **Attore**: Utente
+- **Precondizioni**: L'utente è registrato nel sistema ma non ha eseguito l'accesso
+- **Postcondizioni**: L'utente registrato ha eseguito l'accesso
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo
+- **Inclusioni**: U.C.2.1, U.C.2.2
+- **Esclusioni**: U.C.2.3
+
+![U.C.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2.png)
+<div align="center">
+<i>U.C.2 Login</i>
+</div>
+
+### 3.2.6 U.C.2.1 Inserisci email
+- **Attore**: Utente
+- **Precondizioni**: L'utente è registrato nel sistema vuole eseguire l'accesso ma non ha inserito l'indirizzo email
+- **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso ha inserito l'indirizzo email
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo inserendo l'indirizzo email
+
+![U.C.2.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2_1.png)
+<div align="center">
+<i>U.C.2.1 Inserisci Email</i>
+</div>
+
+### 3.2.7 U.C.2.2 Inserisci password
+- **Attore**: Utente
+- **Precondizioni**: L'utente è registrato nel sistema vuole eseguire l'accesso ma non ha inserito la password
+- **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso ha inserito la password
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo inserendo la password
+
+![U.C.2.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2_2.png)
+<div align="center">
+<i>U.C.2.2 Inserisci password</i>
+</div>
+
+### 3.2.7 U.C.2.3 Visualizza errore durante login
+- **Attore**: Utente
+- **Precondizioni**: L'utente è registrato nel sistema vuole eseguire l'accesso
+- **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso rimane disconesso dal sistema
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo ma non ci riesce
+
+![U.C.2.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2_3.png)
+<div align="center">
+<i>U.C.2.3 Visualizza errore durante login</i>
+</div>
+
+### 3.2.8 U.C.3 Log out
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole disconettersi dal sistema
+- **Postcondizioni**: L'utente che ha effettuato l'accesso viene disconesso dal sistema
+- **Scenario principale**: L'utente che ha effettuato l'accesso vuole disconettersi dal sistema per cambiare account o per altri motivi
+
+![U.C.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC3.png)
+<div align="center">
+<i>U.C.3 Log out</i>
+</div>
+
+### 3.2.9 U.C.4 Refresh page
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole aggiornare la pagina
+- **Postcondizioni**: L'utente che ha effettuato l'accesso aggiorna la pagina
+- **Scenario principale**: L'utente che ha effettuato l'accesso su molteplici dispositivi contemporaneamente vuole visualizzare tutti i wallet del suo account pertanto aggiorna la pagina
+
+![U.C.4](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC4.png)
+<div align="center">
+<i>U.C.4 Refresh page</i>
+</div>
+
+### 3.2.10 U.C.5 Visualizza lista wallet
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole vedere tutti i suoi wallet
+- **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso visualizza tutti i wallet presenti sul suo account
+- **Inclusioni**: U.C.5.1
+
+![U.C.5](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC5.png)
+<div align="center">
+<i>U.C.5 Visualizza lista wallet</i>
+</div>
+
+### 3.2.11 U.C.5.1 Visualizza singolo elemento lista
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole vedere tutti i suoi wallet
+- **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso visualizza tutti i wallet presenti sul suo account
+- **Inclusioni**: U.C.5.2, U.C.5.3, U.C.5.4
+
+![U.C.5.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC5_1.png)
+<div align="center">
+<i>U.C.5.1 Visualizza singolo elemento lista</i>
+</div>
+
+### 3.2.12 U.C.5.2, U.C.5.3, U.5.4 Visualizza informazioni
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole vedere tutti i suoi wallet
+- **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso visualizza tutti i wallet presenti sul suo account
+
+![U.C.5.2, U.C.5.3, U.C.5.4](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC5_2_3_4.png)
+<div align="center">
+<i>
+U.C.5.2 Visualizza informazioni documento usato per la creazione
+U.C.5.3 Visualizza informazioni dispositivo usato per la creazione
+U.C.5.4 Visualizza colorewallet scelto alla creazione
+</i>
+</div>
+
+### 3.2.13 U.C.6 Crea nuovo wallet
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account
+- **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account
+- **Inclusioni**: U.C.6.1, U.C.6.2, U.C.7
+- **Estensioni**: U.C.7.2
+
+![U.C.6](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC6.png)
+<div align="center">
+<i>U.C.6 Crea nuovo wallet</i>
+</div>
+
+### 3.2.14 U.C.6.1 Inserisci nome wallet
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account fornendo un nome da assegnare ad esso
+- **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il nome scelto
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account
+
+![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC6_1.png)
+<div align="center">
+<i>U.C.6.1 Inserisci nome wallet</i>
+</div>
+
+### 3.2.15 U.C.6.2 Seleziona colore wallet
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account scegliendo un colore da assegnare ad esso
+- **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il colore scelto
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account
+
+![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC6_2.png)
+<div align="center">
+<i>U.C.6.2 Seleziona colore wallet</i>
+</div>
+
+### 3.2.16 U.C.7 Scansiona documento
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account associando un documento al wallet creato
+- **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il documento associato
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account associando ad esso un documento che dovrà scansionare tramite l'applicazione
+- **Estensioni**: U.C.7.1 
+
+![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC7.png)
+<div align="center">
+<i>U.C.7 Scansiona documento</i>
+</div>
+
+### 3.2.17 U.C.7.1 Errore durante scansione
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account associando un documento al wallet creato
+- **Postcondizioni**: L'utente che ha effettuato l'accesso non genera il wallet
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account associando ad esso un documento che dovrà scansionare tramite l'applicazione tuttavia il documento risulta non valido o non viene letto correttamente dal lettore NFC
+
+![U.C.7.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC7_1.png)
+<div align="center">
+<i>U.C.7.1 Errore durante scansione</i>
+</div>
+
+### 3.2.18 U.C.7.2 NFC non disponibile
+- **Attore**: Utente
+- **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account associando un documento al wallet creato
+- **Postcondizioni**: L'utente che ha effettuato l'accesso non genera il wallet
+- **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account associando ad esso un documento che dovrà scansionare tramite l'applicazione tuttavia sul suo dispositivo il lettore NFC non risulta disponibile
+
+![U.C.7.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/40f577b0e133c16fa95acfe0cfeb0f3f09aafeb9/CasiUso/UseCaseImg/UC7_2.png)
+<div align="center">
+<i>U.C.7.2 NFC non disponibile</i>
+</div>
