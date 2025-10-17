@@ -11,6 +11,10 @@ Il prodotto consiste in un'applicazione per la generazione e gestione di wallet 
 
 Questo documento è stato sviluppato con un approccio incrementale permettendo modifiche agili e tempestive in base alle necessità che emergeranno.
 
+## 1.4 Riferimenti
+### 1.4.1 Riferimenti normativi
+- Piano di Lavoro
+
 # 2 Descrizione del prodotto
 ## 2.1 Obiettivi del Prodotto
 
@@ -61,7 +65,7 @@ Gli utenti finali sono definiti come individui che necessitano di una piattaform
 ## 3.1 Introduzione
 In questa sezione vengono presentati i casi d'uso individuati durante l'attività di analisi. Gli attori vengono identificati in base alla gerarchia trovata e alle funzionalità potenziali rilevate.
 
-### 3.1.1
+### 3.1.1 Codifica dei casi d'uso
 I casi d'uso sono codificati secondo la seguente notazione:
 - **UC[ID-Principale][ID-Sottocaso]**: Identificativo univoco del caso d'uso, composto da un ID principale che identifica il caso principale e, se necessario, da un ID del sottocaso.
 - **Titolo**: Breve descrizione del caso d'uso.
@@ -418,4 +422,169 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 ![U.C.14](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC14.png)
 <div align="center">
 <i>U.C.14 Visualizza pagina errore</i>
+</div>
+
+# 4 Requisiti
+In questa sezione vengono presentati i requisiti emersi durante l'attività di analisi e dal documento piano di lavoro.
+## 4.1 Classificazione dei requisti
+I requisiti sono classificati in tre categorie principali:
+- **Funzionali**: riguardano l'usabilità del prodotto finale;
+- **Di qualità**: includono gli strumenti e la documentazione da fornire;
+- **Di vincolo** fanno riferimento alle tecnologie da utilizzare;
+
+Ciascun requisito è indicato da:
+- **Codice identificativo**: codice univoco che identifica il requisito;
+- **Descrizione**: breve spiegazione del requisito;
+- **Fonte**: origine del requisito;
+- **Priorità**: importanza del requisito rispetto ad altri;
+
+## 4.2 Codifica dei requisiti
+I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
+- Dove **Tipo** può essere:
+  - **F (funzionale)**
+  - **Q (di qualità)**
+  - **V (di vincolo)**
+- **Importanza** può essere:
+  - **O (obbligatorio)**
+  - **D (desiderabile)**
+  - **F (facoltativo)**
+- **Numero** è un identificativo unico del requisito ad esempio:
+  - **RFO1**: requisito funzionale obbligatorio numero 1
+  - **RQD2**: requisito di qualità desiderabile numero 2
+  - **RVF3**: requisito di vincolo facoltativo numero 3
+
+## 4.3 Requisiti funzionali
+**Codice**|**Fonte**|**Descrizione**
+---|---|---
+**RFO1** | Piano di lavoro | Sviluppo dell'applicazione per piattaforma mobile
+**RFO2** | Piano di lavoro | Implementazione di un'applicazione in grado di generare coppie di chiavi pubbliche e private
+**RFO3** | Piano di lavoro | Generazione ed Eliminazione di Wallet contenenti le coppie di chiavi
+**RFO4** | Piano di lavoro | Implementazione della parte di login/registrazione usando come appoggio un database *(Firebase)*.
+**RFD5** | Piano di lavoro | Riuscire a criptare un messaggio inserito nell'applicazione dall'utente tramite la chiave pubblica contenuta nel wallet
+**RFD6** | Piano di lavoro | Riuscire a decriptare un messaggio tramite una chiave privata di un altro utente
+**RFF7** | Piano di lavoro, riunioni interne, studio comunicazione tra dispositivi NFC | Implementazione di un meccanismo di lettura dei chip RFID contenuto nei passaporti e nelle CIE
+**RFO8** | Riunioni interne, analisi, studio di flutter | Implementazione di un database che gestisca le informazioni pubbliche dei wallet
+**RFO9** | Riunioni interne, analisi, studio di flutter | Implementazione di un meccanismo di storage sicuro che permetta agli utenti di salvare le chiavi private in modo sicuro sul dispositivo
+**RFD10** | Riunioni interne | Implementazione di una chat in tempo reale che permetta lo scambio di messaggi tra wallet di cui si condividono le chiavi pubbliche
+**RFD11** | studio firebase, studio flutter | Crittografare le conversazioni in modo tale che non vengano visualizzate in caso di leak
+
+<div align="center">
+<i>Tabella 1. Requisiti funzionali</i>
+</div>
+
+## 4.4 Requisiti qualitativi
+**Codice**|**Fonte**|**Descrizione**
+---|---|---
+**RQO1** | Piano di lavoro | Codice prodotto in formato sorgente reso disponibile tramite repository pubblici
+**RQO2** | Piano di lavoro | Documento che descriva nel dettaglio le maschere realizzate e le scelte progettuali effettuate e le funzionalità implementate per ciascuna interfaccia con relativa motivazione delle soluzioni adottate
+**RQO3** | Piano di lavoro | Assicurare un'accuratezza nella generazione e crittografia delle chiavi superiore al 95%
+**RQO4** | Piano di lavoro | Mantenere il tempo di risposta per la generazione del wallet al di sotto dei 2 secondi;
+**RQO5** | Piano di lavoro | Raggiungere una copertura dei test automatici del 70% per le funzionalità principali
+
+<div align="center">
+<i>Tabella 2. Requisiti qualitativi</i>
+</div>
+
+## 4.5 Requisiti di vincolo
+**Codice**|**Fonte**|**Descrizione**
+---|---|---
+**RVO1** | Piano di lavoro | L'applicazione deve poter essere eseguita su dispositivo mobile
+**RVO2** | Piano di lavoro | L'applicazione deve essere scritta utilizzando il linguaggio dart e il framework Flutter
+**RVO3** | Piano di lavoro | L'applicazione deve potersi appoggiare a un database come *(Firebase)*
+**RVO4** | Piano di lavoro, studio di dart | L'applicazione deve poter usare la libreria di secure storage per poter salvare le chiavi private in modo sicuro sul dispositivo
+**RVO5** | Riunione interna, studio di dart | L'applicazione deve poter usare la libreria di pointycastle per la generazione delle chiavi
+**RVF6** | Riunione interna | L'applicazione deve poter girare su dispositivi iOS
+**RVO7** | Riunione interna | L'applicazione deve poter respingere l'uso dello stesso documento per creare un wallet sullo stesso account
+**RVF8** | Riunione interna, Piano di lavoro | L'applicazione deve poter respingere l'uso di tag nfc senza valenza legale come tessera palestra o bus
+**RVO9** | Riunione interna | L'applicazione deve utilizzare la libreria [flutter_nfc_kit](https://pub.dev/packages/flutter_nfc_kit) per la lettura del tag nfc
+**RVO10** | studio di flutter | L'applicazione deve utilizzare i [provider](https://pub.dev/packages/provider) per la gestione dei wallet 
+
+<div align="center">
+<i>Tabella 3. Requisiti di vincolo</i>
+</div>
+
+## 4.6 Tracciamento
+### 4.6.1 Requisito - Fonte
+
+
+**Requisito** | **Fonte**
+---|---
+**RFO1** | Piano di lavoro
+**RFO2** | Piano di lavoro
+**RFO3** | Piano di lavoro
+**RFO4** | Piano di lavoro
+**RFD5** | Piano di lavoro
+**RFD6** | Piano di lavoro
+**RFF7** | Piano di lavoro, riunioni interne, studio comunicazione tra dispositivi NFC
+**RFO8** | Riunioni interne, analisi, studio di flutter
+**RFO9** | Riunioni interne, analisi, studio di flutter
+**RFD10** | Riunioni interne
+**RFD11** | studio firebase, studio flutter
+**RQO1** | Piano di lavoro
+**RQO2** | Piano di lavoro
+**RQO3** | Piano di lavoro
+**RQO4** | Piano di lavoro
+**RQO5** | Piano di lavoro
+**RVO1** | Piano di lavoro
+**RVO2** | Piano di lavoro
+**RVO3** | Piano di lavoro
+**RVO4** | Piano di lavoro, studio di dart
+**RVO5** | Riunione interna, studio di datt
+**RVF6** | Riunione interna
+**RVO7** | Riunione interna
+**RVF8** | Riunione interna
+**RVO9** | Riunione interna
+
+<div align="center">
+<i>Tabella 4. Requisito - Fonte</i>
+</div>
+
+## 4.7 Caso d'uso - Requsito
+**Caso d'uso** | **Requisito**
+---|---
+**U.C.1** | **RFO4, RVO3**
+**U.C.1.1** | **RFO4, RVO3**
+**U.C.1.2** | **RFO4, RVO3**
+**U.C.1.3** | **RFO4, RVO3**
+**U.C.2** | **RFO4, RVO3**
+**U.C.2.1** | **RFO4, RVO3**
+**U.C.2.2** | **RFO4, RVO3**
+**U.C.2.3** | **RFO4, RVO3**
+**U.C.3** | **RFO4, RVO3**
+**U.C.4** | **RVO10**
+**U.C.5** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.5.1** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.5.2** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3, RFF7**
+**U.C.5.3** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.5.4** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.6** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.6.1** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.6.2** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3**
+**U.C.7** | **RFO2, RFO3, RFD5, RFD6, RFO8, RFO9, RFD10, RVO3, RFF7, RVO7, RVF8, RVO9**
+**U.C.7.1** | **RVO7, RVF8, RVO9**
+**U.C.7.2** | **RVO7, RVF8, RVO9**
+**U.C.8** | **RFO3, RFO8, RFO9, RVO3, RVO4**
+**U.C.9** | **RFO2, RFD5, RFD6, RFO8, RFO9, RFD10, RQO3, RQO4, RVO4, RVO5**
+**U.C.9.1** | **RFO2, RFD5, RFD6, RFO8, RFO9, RFD10, RQO3, RQO4, RVO4, RVO5**
+**U.C.9.2** | **RFO2, RFD5, RFD6, RFO8, RFO9, RFD10, RQO3, RQO4, RVO4, RVO5**
+**U.C.10** | **RFD5, RFD6, RFO8, RFD11, RVO5, RVO3**
+**U.C.11** | **RFD5, RFD6, RFO8, RFD11, RVO5, RVO3**
+**U.C.12** | **RFD5, RFD6, RFO8, RFD11, RVO5, RVO3**
+**U.C.13** | **RFD5, RFD6, RFO8, RFD11, RVO5, RVO3**
+**U.C.14** | **RFO9,RVO4**
+
+<div align="center">
+<i>Tabella 5. Caso d'uso - Requisito</i>
+</div>
+
+## 4.8 Riepilogo
+
+**Tipologia** | **Obbligatori** | **Desiderabili** | **Facoltativi** | **Totali**
+---|---|---|---|---
+Funzionali | 6 | 4 | 1 | 11
+Qualitativi | 5 | 0 | 0 | 5
+Vincolo | 8 | 0 | 2 | 10
+
+<div align="center">
+<i>Tabella 6. Riepilogo</i>
 </div>
