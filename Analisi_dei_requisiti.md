@@ -56,3 +56,31 @@ Contestualemente verranno generate una coppia di chiavi:
 
 ## 2.5 Utenti finali
 Gli utenti finali sono definiti come individui che necessitano di una piattaforma **sicura e privata** per la gestione delle proprie risorse crittografiche e per la comunicazione.
+
+# 3 Casi d'uso
+## 3.1 Introduzione
+In questa sezione vengono presentati i casi d'uso individuati durante l'attività di analisi. Gli attori vengono identificati in base alla gerarchia trovata e alle funzionalità potenziali rilevate.
+
+### 3.1.1
+I casi d'uso sono codificati secondo la seguente notazione:
+- **UC[ID-Principale][ID-Sottocaso]**: Identificativo univoco del caso d'uso, composto da un ID principale che identifica il caso principale e, se necessario, da un ID del sottocaso.
+- **Titolo**: Breve descrizione del caso d'uso.
+- **Attori**: Elenco degli attori coinvolti nel caso d'uso.
+- **Precondizioni**: Condizioni che devono essere vere prima che il caso d'uso possa iniziare.
+- **Postcondizioni**: Condizioni che devono essere vere dopo che il caso d'uso è stato completato con successo.
+- **Scenario principale**: Descrizione dettagliata del flusso di eventi principale del caso d'uso.
+- **Generalizzazioni**: Eventuali casi d'uso generalizzati.
+- **Estensioni**: Eventuali casi d'uso estesi.
+- **Inclusione**: Eventuali inclusioni.
+
+## 3.2 Elenco dei casi d'uso
+### 3.2.1 U.C.1 Registrazione
+- **Attore**: Utente
+- **Precondizioni**: L'utente non è registrato nel sistema
+- **Postcondizioni**: L'utente è registrato correttamente nel sistema
+- **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account
+<div align="center">
+![U.C.1](/Users/serpentaki/Documents/key_wallet_app.wiki/UseCaseImg/UC1.png)
+*U.C.1 Registrazione*
+</div>
+
