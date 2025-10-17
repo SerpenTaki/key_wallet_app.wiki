@@ -155,7 +155,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 <i>U.C.2.2 Inserisci password</i>
 </div>
 
-### 3.2.7 U.C.2.3 Visualizza errore durante login
+### 3.2.8 U.C.2.3 Visualizza errore durante login
 - **Attore**: Utente
 - **Precondizioni**: L'utente è registrato nel sistema vuole eseguire l'accesso
 - **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso rimane disconesso dal sistema
@@ -166,7 +166,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 <i>U.C.2.3 Visualizza errore durante login</i>
 </div>
 
-### 3.2.8 U.C.3 Log out
+### 3.2.9 U.C.3 Log out
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole disconettersi dal sistema
 - **Postcondizioni**: L'utente che ha effettuato l'accesso viene disconesso dal sistema
@@ -177,7 +177,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 <i>U.C.3 Log out</i>
 </div>
 
-### 3.2.9 U.C.4 Refresh page
+### 3.2.10 U.C.4 Refresh page
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole aggiornare la pagina
 - **Postcondizioni**: L'utente che ha effettuato l'accesso aggiorna la pagina
@@ -188,7 +188,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 <i>U.C.4 Refresh page</i>
 </div>
 
-### 3.2.10 U.C.5 Visualizza lista wallet
+### 3.2.11 U.C.5 Visualizza lista wallet
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole vedere tutti i suoi wallet
 - **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
@@ -200,7 +200,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 <i>U.C.5 Visualizza lista wallet</i>
 </div>
 
-### 3.2.11 U.C.5.1 Visualizza singolo elemento lista
+### 3.2.12 U.C.5.1 Visualizza singolo elemento lista
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole vedere tutti i suoi wallet
 - **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
@@ -212,7 +212,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 <i>U.C.5.1 Visualizza singolo elemento lista</i>
 </div>
 
-### 3.2.12 U.C.5.2, U.C.5.3, U.5.4 Visualizza informazioni
+### 3.2.13 U.C.5.2, U.C.5.3, U.5.4 Visualizza informazioni
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole vedere tutti i suoi wallet
 - **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
@@ -227,7 +227,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 </i>
 </div>
 
-### 3.2.13 U.C.6 Crea nuovo wallet
+### 3.2.14 U.C.6 Crea nuovo wallet
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account
 - **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account
@@ -240,7 +240,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.6 Crea nuovo wallet</i>
 </div>
 
-### 3.2.14 U.C.6.1 Inserisci nome wallet
+### 3.2.15 U.C.6.1 Inserisci nome wallet
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account fornendo un nome da assegnare ad esso
 - **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il nome scelto
@@ -251,7 +251,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.6.1 Inserisci nome wallet</i>
 </div>
 
-### 3.2.15 U.C.6.2 Seleziona colore wallet
+### 3.2.16 U.C.6.2 Seleziona colore wallet
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account scegliendo un colore da assegnare ad esso
 - **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il colore scelto
@@ -262,7 +262,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.6.2 Seleziona colore wallet</i>
 </div>
 
-### 3.2.16 U.C.7 Scansiona documento
+### 3.2.17 U.C.7 Scansiona documento
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account associando un documento al wallet creato
 - **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il documento associato
@@ -274,7 +274,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.7 Scansiona documento</i>
 </div>
 
-### 3.2.17 U.C.7.1 Errore durante scansione
+### 3.2.18 U.C.7.1 Errore durante scansione
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account associando un documento al wallet creato
 - **Postcondizioni**: L'utente che ha effettuato l'accesso non genera il wallet
@@ -285,7 +285,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.7.1 Errore durante scansione</i>
 </div>
 
-### 3.2.18 U.C.7.2 NFC non disponibile
+### 3.2.19 U.C.7.2 NFC non disponibile
 - **Attore**: Utente
 - **Precondizioni**: L'utente che ha effettuato l'accesso vuole creare un nuovo wallet da registrare sul suo account associando un documento al wallet creato
 - **Postcondizioni**: L'utente che ha effettuato l'accesso non genera il wallet
@@ -296,7 +296,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.7.2 NFC non disponibile</i>
 </div>
 
-### 3.2.19 U.C.8 Elimina wallet
+### 3.2.20 U.C.8 Elimina wallet
 - **Attore**: Utente
 - **Precondizioni**: L'utente che si trova nella pagina del suo wallet vuole eliminarlo
 - **Postcondizioni**: L'utente elimina il wallet
@@ -307,7 +307,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.8 Elimina wallet</i>
 </div>
 
-### 3.2.20 U.C.9 Visualizza chiavi generate
+### 3.2.21 U.C.9 Visualizza chiavi generate
 - **Attore**: Utente
 - **Precondizioni**: L'utente che si trova nella pagina del suo wallet vuole guardare le chiavi che sono state genereate con la creazione del wallet
 - **Postcondizioni**: L'utente visualizza le chiavi generate alla creazione del wallet
@@ -319,7 +319,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.9 Visualizza chiavi generate</i>
 </div>
 
-### 3.2.21 U.C.9.1 Visualizza chiave pubblica
+### 3.2.22 U.C.9.1 Visualizza chiave pubblica
 - **Attore**: Utente
 - **Precondizioni**: L'utente che si trova nella pagina del suo wallet vuole guardare la chiave pubblica genereata con la creazione del wallet
 - **Postcondizioni**: L'utente visualizza le chiave pubblica generata alla creazione del wallet
@@ -330,7 +330,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.9.1 Visualizza chiave pubblica</i>
 </div>
 
-### 3.2.22 U.C.9.2 Visualizza chiave privata
+### 3.2.23 U.C.9.2 Visualizza chiave privata
 - **Attore**: Utente
 - **Precondizioni**: L'utente che si trova nella pagina del suo wallet vuole guardare la chiave privata genereata con la creazione del wallet
 - **Postcondizioni**: L'utente visualizza le chiave privata generata alla creazione del wallet
@@ -342,7 +342,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.9.2 Visualizza chiave privata</i>
 </div>
 
-### 3.2.23 U.C.10 Visualizza lista chat
+### 3.2.24 U.C.10 Visualizza lista chat
 - **Attore**: Utente
 - **Precondizioni**: L'utente che si trova nella pagina del suo wallet vuole visualizzare altri wallet con cui avere una interazione
 - **Postcondizioni**: L'utente visualizza una lista di wallet con cui poter interagire
@@ -354,7 +354,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.10 Visualizza lista chat</i>
 </div>
 
-### 3.2.24 U.C.10.1 Visualizza nome wallet contatto
+### 3.2.25 U.C.10.1 Visualizza nome wallet contatto
 - **Attore**: Utente
 - **Precondizioni**: L'utente che si trova nella pagina del suo wallet vuole visualizzare altri wallet con cui avere una interazione
 - **Postcondizioni**: L'utente visualizza una lista di wallet con cui poter interagire
@@ -365,7 +365,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.10.1 Visualizza nome wallet contatto</i>
 </div>
 
-### 3.2.25 U.C.11 Visualizza conversazione
+### 3.2.26 U.C.11 Visualizza conversazione
 - **Attore**: Utente
 - **Precondizioni**: L'utente che seleziona un wallet con cui interagire
 - **Postcondizioni**: L'utente visualizza una schermata di conversazione con un altro wallet
@@ -376,7 +376,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.11 Visualizza conversazione</i>
 </div>
 
-### 3.2.26 U.C.11.1, U.C.11.2 Visualizza messaggi inviati/ricevuti
+### 3.2.27 U.C.11.1, U.C.11.2 Visualizza messaggi inviati/ricevuti
 - **Attore**: Utente
 - **Precondizioni**: L'utente che seleziona un wallet con cui interagire
 - **Postcondizioni**: L'utente visualizza una schermata di conversazione con un altro wallet in cui sono presenti sia i messaggi che l'utente stesso invia sia quelli che esso riceve
@@ -387,7 +387,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.11.1, U.C.11.2 Visualizza messaggi inviati/ricevuti</i>
 </div>
 
-### 3.2.27 U.C.12 Scrivi messaggio
+### 3.2.28 U.C.12 Scrivi messaggio
 - **Attore**: Utente
 - **Precondizioni**: L'utente che seleziona un wallet con cui interagire e vuole scrivere un messaggio
 - **Postcondizioni**: L'utente scrive un messaggio che può visualizzare in tempo reale
@@ -398,7 +398,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.12 Scrivi messaggio</i>
 </div>
 
-### 3.2.28 U.C.13 Invia messaggio
+### 3.2.29 U.C.13 Invia messaggio
 - **Attore**: Utente
 - **Precondizioni**: L'utente che seleziona un wallet con cui interagire e vuole inviare un messaggio
 - **Postcondizioni**: L'utente invia un messaggio all'altro wallet
@@ -409,7 +409,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.13 Invia messaggio</i>
 </div>
 
-### 3.2.29 U.C.14 Visualizza pagina errore
+### 3.2.30 U.C.14 Visualizza pagina errore
 - **Attore**: Utente
 - **Precondizioni**: L'utente che prova a selezionare un wallet del quale non possiede la chiave privata salvata in modo sicuro sul dispositivo
 - **Postcondizioni**: L'utente viene avvisato che non possedendo la chiave privata non può accedere al wallet
