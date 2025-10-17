@@ -539,7 +539,7 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 <i>Tabella 4. Requisito - Fonte</i>
 </div>
 
-## 4.7 Caso d'uso - Requsito
+## 4.6.2 Caso d'uso - Requsito
 **Caso d'uso** | **Requisito**
 ---|---
 **U.C.1** | **RFO4, RVO3**
@@ -577,7 +577,7 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 <i>Tabella 5. Caso d'uso - Requisito</i>
 </div>
 
-## 4.8 Riepilogo
+## 4.7 Riepilogo
 
 **Tipologia** | **Obbligatori** | **Desiderabili** | **Facoltativi** | **Totali**
 ---|---|---|---|---
