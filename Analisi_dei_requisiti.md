@@ -80,7 +80,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente è registrato correttamente nel sistema
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account
 <div align="center">
-![U.C.1](/Users/serpentaki/Documents/key_wallet_app.wiki/UseCaseImg/UC1.png)
+![U.C.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1.png)
 *U.C.1 Registrazione*
 </div>
 
