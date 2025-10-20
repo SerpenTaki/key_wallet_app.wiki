@@ -52,15 +52,55 @@ Cloud Firestore è un database NoSQL orientato ai documenti, scelto per la sua c
 *   **Aggiornamenti del sistema operativo:** Potrebbe essere necessario aggiornare l'applicazione per supportare le nuove funzionalità del sistema operativo.
 *   **Curva di apprendimento:** Anche se Dart è facile da imparare, Flutter ha una sua struttura e concetti che richiedono tempo per essere compresi appieno.
 
+### 2.3.2 Plugin Flutter
+**Nome** | **Versione** | **Impiego**
+---|---|---
+`cupertino_icons`| 1.0.0 | Plugin usato per usare le icone in stile iOS su diversi dispositivi
+`firebase_core`| 4.1.1 | Un plugin Flutter per utilizzare l'API Firebase Core, che consente la connessione a più app Firebase.
+`firebase_auth`| 6.1.0 | Un plugin Flutter per utilizzare il API di autenticazione Firebase.
+`cloud_firestore` | 6.0.2 | Un plugin Flutter per utilizzare il API di Cloud Firestore
+`uuid`| 4.5.1 | Per la generazione di Unique User ID (Importata direttamente da `firebase_auth`)
+`pointycastele`| 3.9.1 | Un plugin dart per la crittografia, porting della libereia di Bouncy Castle da Java
+`convert`| 3.1.2 | Plugin per la conversione tra diverse rappresentazione di dati
+`provider`| 6.1.5+1 | Plugin per gestire lo State Management rendendo più facile la modifica dello stato
+`flutter_secure_storage` | 10.0.0-beta.4 | Un plugin per archiviare i dati in una archivio sicuro, [keychain](https://developer.apple.com/documentation/security/keychain-services#//apple_ref/doc/uid/TP30000897-CH203-TP1) su iOS e [keystore](https://developer.android.com/privacy-and-security/keystore?hl=it) su android.
+`flutter_launcher_icons` | 0.14.4 | Uno strumento da riga di comando che semplifica l'attività di aggiornamento dell'icona di avvio dell'app Flutter.
+`flutter_nfc_kit`| 3.6.0 | Plugin per fornire funzionalità NFC su Android, iOS 
+`ndef`| 0.3.4 | Plugin importato da `flutter_nfc_kit`che consente di codificare e decodificare i record NDEF (Near Field Communication Data Exchange Format) usato per scambiare i dati tramite NFC
+`flutter_colorpicker` | 1.1.0 | Plugin usato per il dialog di scelta del colore
 # 3 Architettura
 ## 3.1 Introduzione all'architettura
 ### 3.1.1 Scopo e obiettivi
+La presente sezione ha lo scopo di fornire una visione d'insieme dell'architettura del sistema, evidenziandone i principi guida e le scelte progettuali che ne hanno determinato la struttura. In particolare, si intende:
+- Definire il contesto in cui opera il sistema, evidenziando i requisiti funzionali e non funzionali che hanno condotto alla scelta di una specifica architettura.
+- Orientare i lettori verso una comprensione chiara delle componenti principali e delle interazioni che caratterizzano il sistema.
+- Porre le basi per la discussione delle scelte di design, evidenziando come queste possano rispondere alle esigenze di scalabilità, sicureza, manutenibilità e performance
+- Descrivere le motivazioni alla base delle scelte tecnologiche e dei modelli architetturali adottati.
 ## 3.2 Scelta dell'architettura di sistema
-### 3.2.2. Architettura monolitica
+La progettazione dell'architettura è stata guidata da una serie di fattori, tra cui la natura dell'applicazione, il volume di traffico previsto, i costi di sviluppo e manutenzione e la necessità di scalabilità.
+### 3.2.1 Architettura monolitica
+Una architettura monolitica si basa su un'unica codebase che incorpora tutti i componenti dell'applicazione, tra cui interfaccia utente, logica di business e livello di accesso ai dati. Questo approccio tradizionalmente adottato nello sviluppo software, è indicato per applicazioni di piccola e media complessità, in cui i costi di separazione dei componenti in unità indipendenti non sono giustificati.
+
+**Vantaggi**
+- **Semplicità di sviluppo e ggestione**: Un'unica codebase permette di mantenere una visione centralizzata del sistema, semplificando lo sviluppo, il testing e il debugging.
+- **Deployment più semplice**: L'intero sistema viene distribuito come un'unica unità evitando problemi di coordinamento.
+
+**Svantaggi**
+- **Scalabilità** limitata: non è possibile scalare singole componenti separatamente.
+- **Maggiore impatto degli errori**: Un bug in una parte dell'applicazione può compromettere l'intero sistema.
+- **Difficoltà nell'adozione di nuove tecnologie**: L'aggiornamento di singole parti è complesso poichè l'intero stack è integrato
+### 3.2.2 Scelta dell'architettura
+
 ## 3.3 Architettura di sistema
 ## 3.4 Moduli
-# 4 Tracciamento dei requisiti
-## 4.1 Tracciamento dei requisiti funzionali
-## 4.2 Tracciamento dei requisiti di vincolo
-## 4.3 Tracciamento dei requisiti di qualità
-## 4.4 Soddisfazione totale dei requisiti
+
+## 4 Scelta dell'algoritmo di Crittografia
+## 4.2 Scopo
+## 4.3 Analisi
+## 4.4 Scelta
+
+# 5 Tracciamento dei requisiti
+## 5.1 Tracciamento dei requisiti funzionali
+## 5.2 Tracciamento dei requisiti di vincolo
+## 5.3 Tracciamento dei requisiti di qualità
+## 5.4 Soddisfazione totale dei requisiti
