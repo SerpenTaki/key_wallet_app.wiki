@@ -386,7 +386,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza una schermata di conversazione con un altro wallet in cui sono presenti sia i messaggi che l'utente stesso invia sia quelli che esso riceve
 - **Scenario principale**: L'utente dopo aver selezionato un wallet con cui interagire avvia una conversazione con quest'ultimo
 
-![U.C.11.1, U.C.11.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC11_1_2.png)
+![U.C.11.1, U.C.11.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/U.C.11_1_2.png)
 <div align="center">
 <i>U.C.11.1, U.C.11.2 Visualizza messaggi inviati/ricevuti</i>
 </div>
@@ -424,7 +424,84 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 <i>U.C.14 Visualizza pagina errore</i>
 </div>
 
-# 4 Requisiti
+### 3.2.31 U.C.15 Elimina chiave privata dal dispositivo
+- **Attore**: Utente 
+- **Precondizioni**: L'utente che si trova nella sua sezione privata del wallet
+- **Postcondizioni**: L'utente elimina la chiave privata dal wallet selezionato e esce dalla sezione privata
+- **Scenario principale**: L'utente desidera eliminare la chiave privata dal dispositivo, quindi viene avvertito dei rischi e dopo una seconda conferma torna alla schermata della lista wallet
+
+![U.C.15](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC15.png)
+<div align="center">
+<i>U.C.15 Elimina chiave privata dal dispositivo</i>
+</div>
+
+### 3.2.32 U.C.16 Ricerca Wallet
+- **Attore**: Utente 
+- **Precondizioni**: L'utente che si trova nella sua sezione privata del wallet e che desidera interagire con un altro wallet
+- **Postcondizioni**: L'utente ricerca il wallet desiderato e ottiene ciò che desidera
+- **Scenario principale**: L'utente desidera interagire con un altro wallet pertanto lo ricerca e inizia ad interagire con questo
+
+![U.C.16](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC16.png)
+<div align="center">
+<i>U.C.16 Ricerca Wallet</i>
+</div>
+
+### 3.2.33 U.C.16.1 e U.C.16.2 Ricerca Wallet tramite email/password
+- **Attore**: Utente 
+- **Precondizioni**: L'utente che si trova nella sua sezione privata del wallet e che desidera interagire con un altro wallet
+- **Postcondizioni**: L'utente ricerca il wallet desiderato e ottiene ciò che desidera
+- **Scenario principale**: L'utente desidera interagire con un altro wallet pertanto lo ricerca inserendo una mail oppure lo ricerca scansionando un documento tramite lettore NFC e inizia ad interagire con questo
+
+![U.C.16.1 U.C,16.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC16_1_2.png)
+<div align="center">
+<i>U.C.16.1 e U.C.16.2 Ricerca Wallet tramite email/password</i>
+</div>
+
+### 3.2.34 U.C.17 Visualizza lista wallet ricercati
+- **Attore**: Utente 
+- **Precondizioni**: L'utente ha effettuato la ricerca del wallet con il quale desidera interagira
+- **Postcondizioni**: L'utente visualizza i wallet che stava cercando
+- **Scenario principale**: L'utente che ha effettuato la ricerca visualizza una lista di wallet desiderati
+
+![U.C.17](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC17.png)
+<div align="center">
+<i>U.C.17 Visualizza lista wallet ricercati</i>
+</div>
+
+### 3.2.35 U.C.17.1 Visualizza singolo wallet trovato
+- **Attore**: Utente 
+- **Precondizioni**: L'utente ha effettuato la ricerca del wallet con il quale desidera interagira
+- **Postcondizioni**: L'utente visualizza il wallet che stava cercando
+- **Scenario principale**: L'utente che ha effettuato la ricerca visualizza nella lista di wallet desiderati il wallet singolo da lui cercato
+
+![U.C.17](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC17_1.png)
+<div align="center">
+<i>U.C.17.1 Visualizza singolo wallet trovato</i>
+</div>
+
+### 3.2.36 U.C.18 Recupera Wallet
+- **Attore**: Utente 
+- **Precondizioni**: L'utente possiede un wallet ma non ha la chiave privata salvata sul dispositivo
+- **Postcondizioni**: L'utente recupera il wallet e lo riesce ad usare sul dispositivo
+- **Scenario principale**: L'utente che possiede un wallet ma non ha la chiave privata salvata sul dispositivo riesce a recuperare il wallet e a riutilizzarlo
+
+![U.C.18](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC18.png)
+<div align="center">
+<i>U.C.18 Visualizza singolo wallet trovato</i>
+</div>
+
+### 3.2.37 U.C.18.1 Inserisci chiave privata
+- **Attore**: Utente 
+- **Precondizioni**: L'utente possiede un wallet ma non ha la chiave privata salvata sul dispositivo
+- **Postcondizioni**: L'utente recupera il wallet inserendo la chiave privata e lo riesce ad usare sul dispositivo
+- **Scenario principale**: L'utente che possiede un wallet ma non ha la chiave privata salvata sul dispositivo riesce a recuperare il wallet e a riutilizzarlo
+
+![U.C.18.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC18_1.png)
+<div align="center">
+<i>U.C.18 Visualizza singolo wallet trovato</i>
+</div>
+
+# 4 Requisiti 
 In questa sezione vengono presentati i requisiti emersi durante l'attività di analisi e dal documento piano di lavoro.
 ## 4.1 Classificazione dei requisti
 I requisiti sono classificati in tre categorie principali:
@@ -453,7 +530,7 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
   - **RQD2**: requisito di qualità desiderabile numero 2
   - **RVF3**: requisito di vincolo facoltativo numero 3
 
-## 4.3 Requisiti funzionali
+## 4.3 Requisiti funzionali // da revisionare fino a 4.7
 **Codice**|**Fonte**|**Descrizione**
 ---|---|---
 **RFO1** | Piano di lavoro | Sviluppo dell'applicazione per piattaforma mobile

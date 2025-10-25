@@ -99,8 +99,11 @@ Una architettura monolitica si basa su un'unica codebase che incorpora tutti i c
 ## 4.3 Analisi
 ## 4.4 Scelta
 
-# 5 Tracciamento dei requisiti
-## 5.1 Tracciamento dei requisiti funzionali
-## 5.2 Tracciamento dei requisiti di vincolo
-## 5.3 Tracciamento dei requisiti di qualità
-## 5.4 Soddisfazione totale dei requisiti
+# 5 Obiettivi di qualità
+
+# 6 Tracciamento dei requisiti
+## 6.1 Tracciamento dei requisiti funzionali
+## 6.2 Tracciamento dei requisiti di vincolo
+## 6.3 Tracciamento dei requisiti di qualità
+## 6.4 Soddisfazione totale dei requisiti
+
