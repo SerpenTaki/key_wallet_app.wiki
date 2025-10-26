@@ -34,6 +34,12 @@ Per la gestione dell'interfaccia di registrazione/accesso, utilizziamo il serviz
 #### Firebase Firestore
 Cloud Firestore è un database NoSQL orientato ai documenti, scelto per la sua capacità di sincronizzazione in tempo reale e la sua struttura flessibile, adatta ai dati dell'applicazione. I documenti sono archiviati in raccolte, che fungono da contenitori per organizzare i dati e facilitare le query. Nel nostro caso, utilizzeremo due raccolte: una per la gestione dei wallet, in modo che ogni utente possa visualizzare i propri, e una seconda per la gestione delle chat, suddivise anch'esse in raccolte di messaggi.
 
+#### Vantaggi
+Firebase è consigliato per accelerare lo sviluppo grazie alle funzionalità di backend già pronte come database e autenticazioni che consentono di concentrarsi sullo sviluppo frontend, ed è ben integrato con Flutter usato per lo sviluppo del Front-end.
+
+#### Svantaggi
+Alcune funzionalità di firebase risultano essere a pagamento, e il modello di pricing basato sull'utilizzo rende difficile prevedere i costi finali. Inoltre il sistema è **closed-source** pertanto il codice sorgente non è liberamente accessibile e limita la possibilità di apportare estensioni o modifiche profonde al sistema.
+
 ## 2.3 Scelta Front-end
 ### 2.3.1 Framework Flutter
 **[Flutter](https://flutter.dev/)** è un framework basato su Dart, utilizzato per creare applicazioni multi-piattaforma. Il suo principale vantaggio è la possibilità di sviluppare, con un'unica base di codice, applicazioni eseguibili su diverse piattaforme. Inoltre, la compilazione nativa garantisce prestazioni elevate.
@@ -78,19 +84,26 @@ La presente sezione ha lo scopo di fornire una visione d'insieme dell'architettu
 - Descrivere le motivazioni alla base delle scelte tecnologiche e dei modelli architetturali adottati.
 ## 3.2 Scelta dell'architettura di sistema
 La progettazione dell'architettura è stata guidata da una serie di fattori, tra cui la natura dell'applicazione, il volume di traffico previsto, i costi di sviluppo e manutenzione e la necessità di scalabilità.
-### 3.2.1 Architettura monolitica
+### 3.2.1 Analisi delle architetture
+L'analisi delle possibili architetture di sistema ha portato alla valutazione di diversi approcci, con particolare focus sull'architettura monolitica, che meglio si adatta alle caratteristiche e ai requisiti del progetto.
+
+### 3.2.2 Architettura monolitica
 Una architettura monolitica si basa su un'unica codebase che incorpora tutti i componenti dell'applicazione, tra cui interfaccia utente, logica di business e livello di accesso ai dati. Questo approccio tradizionalmente adottato nello sviluppo software, è indicato per applicazioni di piccola e media complessità, in cui i costi di separazione dei componenti in unità indipendenti non sono giustificati.
 
-**Vantaggi**
-- **Semplicità di sviluppo e ggestione**: Un'unica codebase permette di mantenere una visione centralizzata del sistema, semplificando lo sviluppo, il testing e il debugging.
+#### Vantaggi
+- **Semplicità di sviluppo e gestione**: Un'unica codebase permette di mantenere una visione centralizzata del sistema, semplificando lo sviluppo, il testing e il debugging.
 - **Deployment più semplice**: L'intero sistema viene distribuito come un'unica unità evitando problemi di coordinamento.
+- **Test e debug più facili**: Essendo un'unica unità i test end-to-end sono più rapidi e il debug è più semplice.
+- **Prestazioni iniziali**: Può offrire prestazioni migliori inizialmente perché le chiamate tra le funzioni non richiedono la comunicazione di rete come avviene nei microservizi.
+- **Ideale per progetti semplici e piccoli**: L'applicazione richiesta al momento non aveva lo scopo di essere complessa in quanto le transazioni bancarie e controllo di documenti digitali richiedono chiamate a enti o circuiti esterni, pertanto non è stata sviluppata una logica di business complessa.
 
-**Svantaggi**
-- **Scalabilità** limitata: non è possibile scalare singole componenti separatamente.
+#### Svantaggi
+- **Scalabilità limitata**: Non è possibile scalare singole componenti separatamente.
 - **Maggiore impatto degli errori**: Un bug in una parte dell'applicazione può compromettere l'intero sistema.
-- **Difficoltà nell'adozione di nuove tecnologie**: L'aggiornamento di singole parti è complesso poichè l'intero stack è integrato
-### 3.2.2 Scelta dell'architettura
+- **Difficoltà nell'adozione di nuove tecnologie**: L'aggiornamento di singole parti è complesso poiché l'intero stack è integrato.
 
+### 3.2.3 Conclusioni
+La scelta finale è ricaduta sull'architettura monolitica, considerando la natura del progetto e i suoi requisiti specifici. Questa decisione è supportata dalla necessità di validare rapidamente l'idea e dalla relativa semplicità del sistema da implementare.
 ## 3.3 Architettura di sistema
 ## 3.4 Moduli
 
