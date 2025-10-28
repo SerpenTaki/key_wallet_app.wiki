@@ -103,12 +103,103 @@ Una architettura monolitica si basa su un'unica codebase che incorpora tutti i c
 - **Difficoltà nell'adozione di nuove tecnologie**: L'aggiornamento di singole parti è complesso poiché l'intero stack è integrato.
 
 ### 3.2.3 Conclusioni
-La scelta finale è ricaduta sull'architettura monolitica, considerando la natura del progetto e i suoi requisiti specifici. Questa decisione è supportata dalla necessità di validare rapidamente l'idea e dalla relativa semplicità del sistema da implementare.
+La scelta finale è ricaduta sull'architettura monolitica, considerando la natura del progetto e i suoi requisiti specifici. Questa decisione è supportata dalla necessità di validare rapidamente l'idea e dalla relativa semplicità del sistema da implementare. 
 
 ## 3.3 Particolarità del linguaggio Dart
-In questo paragrafo prima di mostrare i diagrammi dei vari livelli del monolite spendo qualche parola per spiegare i concetti di interfaccia e classe astratta in dart che funzionano in modo particolare rispetto ad altri linguaggi come ad esempio Java.
+Prima di presentare i diagrammi dei vari livelli dell'architettura monolitica, è utile chiarire alcuni concetti di **programmazione orientata agli oggetti (OOP)** in **Dart**, che differiscono dal comportamento di linguaggi come Java, in particolare per quanto riguarda interfacce e classi astratte.
+
 ### 3.3.1 Il Concetto di interfaccia Implicita in Dart
-Nel linguaggio di programmazione **Dart** quando creiamo una classe in realtà creiamo anche un interfaccia di quella classe che contiene tutti i metodi e le proprietà pubbliche di quella classe. Un'altra classe quindi può implementare questa interfaccia implicita, obbligan
+In **Dart**, ogni classe definita genera implicitamente un'interfaccia che include tutti i suoi metodi e proprietà pubbliche.
+
+Una classe può quindi utilizzare la parola chiave `implements` per aderire a questa interfaccia implicita, obbligandosi a fornire la propria implementazione (override) di tutti i membri pubblici. Questo consente l'implementazione del meccanismo di ereditarietà multipla di tipo interfaccia (una classe può implementare più interfacce implicite/esplicite).
+
+```Dart
+void main() {
+  var obj = B(); //Creo un istanza di B
+  obj.display1(); 
+  obj.display2();
+  obj.display3();
+}
+
+class A { 
+  void display1() {
+    print('Metodo A1');
+  }
+  void display2() {
+    print('Metodo A2');
+  }
+}
+
+class C { 
+  void display3() {
+    print('Metodo C1');
+  }
+}
+ class B implements A, C{
+  void display1() {
+    print('Ovveride di B su A1');
+  }
+  void display2() { 
+    print('Ovveride di B su A2');
+  }
+  void display3() {
+    print('Ovveride di B su C');
+  }
+}
+
+/*. OUTPUT:
+Ovveride di B su A1
+Ovveride di B su A2
+Ovveride di B su C
+*/
+```
+
+### 3.3.2 Interfacce e classi astratte
+In Dart sia le interfacce esplicite che le classi astratte sono dichiarate utilizzando la parola chiave `abstract class`. La distinzione dei due concetti risiede nel modo in cui vengono utilizzate le classi derivate:
+- **Interfaccia Esplicita** (Contratto)
+   - Si utilizza la keyword `implements` per aderire al contratto
+   - Una classe può implementare molteplici interfacce sia implicite che esplicite
+   - Ideale per definire contratti trasversali che possono essere implementati da classi in rami diversi
+- **Classe Astratta**: 
+  - Si utilizza la keyword `extends` per ereditare l'implementazione e la struttura.
+  - Una classe può estendere **una sola** classe per **ereditarietà singola** di Dart
+
+```Dart
+abstract class ContrattoDiConnessione { 
+  void connetti();
+  void disconetti();
+}
+
+class B{
+    void bMethod() {}
+}
+
+abstract class BaseScreen {
+  void logicaComune() {}
+}
+
+class GestoreServizio implements ContrattoDiConnessione, B {
+  @override
+  void connetti() { /* implementazione */ }
+  @override
+  void disconetti() { /* implementazione */ }
+  @override
+  void bMethod() {/* implementazione */}
+}
+
+class HomePage extends BaseScreen { 
+  void init() {
+    super.logicaComune();
+  }
+}
+```
+
+### 3.3.3 Scelte architetturali
+Nell'applicazione applichiamo queste distinzioni in modo mirato:
+- **Logica di Business**
+ - Utilizziamo **interfacce esplicite** garantendo **disaccoppiamento** delle componenti che la gestiscono, che sono le parti del sistema più soggette a potenziali cambiamenti
+- **Presentazione (UI)**
+ - Sfruttiamo l'astrazione e la composizione del framework **Flutter** che è basato sulla gerarchia di classi `Widget` con stato e senza stato.
 
 ## 3.4 Architettura di sistema
 
