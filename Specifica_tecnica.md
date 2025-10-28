@@ -104,8 +104,15 @@ Una architettura monolitica si basa su un'unica codebase che incorpora tutti i c
 
 ### 3.2.3 Conclusioni
 La scelta finale è ricaduta sull'architettura monolitica, considerando la natura del progetto e i suoi requisiti specifici. Questa decisione è supportata dalla necessità di validare rapidamente l'idea e dalla relativa semplicità del sistema da implementare.
-## 3.3 Architettura di sistema
-## 3.4 Moduli
+
+## 3.3 Particolarità del linguaggio Dart
+In questo paragrafo prima di mostrare i diagrammi dei vari livelli del monolite spendo qualche parola per spiegare i concetti di interfaccia e classe astratta in dart che funzionano in modo particolare rispetto ad altri linguaggi come ad esempio Java.
+### 3.3.1 Il Concetto di interfaccia Implicita in Dart
+Nel linguaggio di programmazione **Dart** quando creiamo una classe in realtà creiamo anche un interfaccia di quella classe che contiene tutti i metodi e le proprietà pubbliche di quella classe. Un'altra classe quindi può implementare questa interfaccia implicita, obbligan
+
+## 3.4 Architettura di sistema
+
+## 3.5 Moduli
 
 ## 4 Scelta dell'algoritmo di Crittografia
 ## 4.2 Scopo

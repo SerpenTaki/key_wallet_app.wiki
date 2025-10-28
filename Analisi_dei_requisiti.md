@@ -86,7 +86,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Inclusioni**: U.C.1.1, U.C.1.2
 - **Estensioni**: U.C.1.3
 
-![U.C.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1.png)
+![U.C.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC1.png)
 <div align="center">
 <i>U.C.1 Registrazione</i>
 </div>
@@ -97,7 +97,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente non registrato ha inserito il campo email
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account inserendo una nuova email per la registrazione
 
-![U.C.1.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1_1.png)
+![U.C.1.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC1_1.png)
 <div align="center">
 <i>U.C.1.1 Inserisci Email</i>
 </div>
@@ -108,7 +108,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente non registrato ha inserito il campo password
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account inserendo una nuova password per la registrazione
 
-![U.C.1.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1_2.png)
+![U.C.1.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC1_2.png)
 <div align="center">
 <i>U.C.1.2 Inserisci Password</i>
 </div>
@@ -119,7 +119,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente non registrato rimane non registrato
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole registrare un nuovo account inserendo una nuova email e password per la registrazione ma avviene un errore
 
-![U.C.1.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC1_3.png)
+![U.C.1.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC1_3.png)
 <div align="center">
 <i>U.C.1.3 Visualizza errore durante la registrazione</i>
 </div>
@@ -132,7 +132,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Inclusioni**: U.C.2.1, U.C.2.2
 - **Esclusioni**: U.C.2.3
 
-![U.C.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2.png)
+![U.C.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC2.png)
 <div align="center">
 <i>U.C.2 Login</i>
 </div>
@@ -143,7 +143,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso ha inserito l'indirizzo email
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo inserendo l'indirizzo email
 
-![U.C.2.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2_1.png)
+![U.C.2.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC2_1.png)
 <div align="center">
 <i>U.C.2.1 Inserisci Email</i>
 </div>
@@ -154,7 +154,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso ha inserito la password
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo inserendo la password
 
-![U.C.2.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2_2.png)
+![U.C.2.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC2_2.png)
 <div align="center">
 <i>U.C.2.2 Inserisci password</i>
 </div>
@@ -165,7 +165,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente registrato che non ha effettuato l'accesso rimane disconesso dal sistema
 - **Scenario principale**: L'utente apre l'applicazione sul suo dispositivo e vuole accedere al suo profilo ma non ci riesce
 
-![U.C.2.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC2_3.png)
+![U.C.2.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC2_3.png)
 <div align="center">
 <i>U.C.2.3 Visualizza errore durante login</i>
 </div>
@@ -176,7 +176,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente che ha effettuato l'accesso viene disconesso dal sistema
 - **Scenario principale**: L'utente che ha effettuato l'accesso vuole disconettersi dal sistema per cambiare account o per altri motivi
 
-![U.C.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC3.png)
+![U.C.3](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC3.png)
 <div align="center">
 <i>U.C.3 Log out</i>
 </div>
@@ -187,7 +187,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente che ha effettuato l'accesso aggiorna la pagina
 - **Scenario principale**: L'utente che ha effettuato l'accesso su molteplici dispositivi contemporaneamente vuole visualizzare tutti i wallet del suo account pertanto aggiorna la pagina
 
-![U.C.4](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC4.png)
+![U.C.4](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC4.png)
 <div align="center">
 <i>U.C.4 Refresh page</i>
 </div>
@@ -199,7 +199,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso visualizza tutti i wallet presenti sul suo account
 - **Inclusioni**: U.C.5.1
 
-![U.C.5](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC5.png)
+![U.C.5](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC5.png)
 <div align="center">
 <i>U.C.5 Visualizza lista wallet</i>
 </div>
@@ -211,7 +211,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso visualizza tutti i wallet presenti sul suo account
 - **Inclusioni**: U.C.5.2, U.C.5.3, U.C.5.4
 
-![U.C.5.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC5_1.png)
+![U.C.5.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC5_1.png)
 <div align="center">
 <i>U.C.5.1 Visualizza singolo elemento lista</i>
 </div>
@@ -222,7 +222,7 @@ I casi d'uso sono codificati secondo la seguente notazione:
 - **Postcondizioni**: L'utente che ha effettuato l'accesso vede i wallet registrati sul suo account
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso visualizza tutti i wallet presenti sul suo account
 
-![U.C.5.2, U.C.5.3, U.C.5.4](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC5_2_3_4.png)
+![U.C.5.2, U.C.5.3, U.C.5.4](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC5_2_3_4.png)
 <div align="center">
 <i>
 U.C.5.2 Visualizza informazioni documento usato per la creazione
@@ -239,7 +239,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Inclusioni**: U.C.6.1, U.C.6.2, U.C.7
 - **Estensioni**: U.C.7.2
 
-![U.C.6](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC6.png)
+![U.C.6](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC6.png)
 <div align="center">
 <i>U.C.6 Crea nuovo wallet</i>
 </div>
@@ -250,7 +250,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il nome scelto
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account
 
-![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC6_1.png)
+![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC6_1.png)
 <div align="center">
 <i>U.C.6.1 Inserisci nome wallet</i>
 </div>
@@ -261,7 +261,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente che ha effettuato l'accesso genera il nuovo wallet e lo registra sul suo account con il colore scelto
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account
 
-![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC6_2.png)
+![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC6_2.png)
 <div align="center">
 <i>U.C.6.2 Seleziona colore wallet</i>
 </div>
@@ -273,7 +273,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account associando ad esso un documento che dovrà scansionare tramite l'applicazione
 - **Estensioni**: U.C.7.1 
 
-![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC7.png)
+![U.C.6.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC7.png)
 <div align="center">
 <i>U.C.7 Scansiona documento</i>
 </div>
@@ -284,7 +284,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente che ha effettuato l'accesso non genera il wallet
 - **Scenario principale**: L'utente dopo che ha effettuato l'accesso vuole creare un nuovo wallet sul suo account associando ad esso un documento che dovrà scansionare tramite l'applicazione tuttavia il documento risulta non valido o non viene letto correttamente dal lettore NFC
 
-![U.C.7.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC7_1.png)
+![U.C.7.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC7_1.png)
 <div align="center">
 <i>U.C.7.1 Errore durante scansione</i>
 </div>
@@ -306,7 +306,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente elimina il wallet
 - **Scenario principale**: L'utente dopo essere entrato nella suo wallet personale elimina il suo wallet dopo che il sistema gli mostra un dialog di conferma dato che questa operazione comporterà la perdita delle chiavi e del wallet stesso
 
-![U.C.8](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC8.png)
+![U.C.8](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC8.png)
 <div align="center">
 <i>U.C.8 Elimina wallet</i>
 </div>
@@ -318,7 +318,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Scenario principale**: L'utente dopo essere entrato nella suo wallet personale visualizza le chiavi che sono state generate alla creazione del wallet stesso
 - **Inclusioni**: U.C.9.1, U.C.9.2
 
-![U.C.9](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC9.png)
+![U.C.9](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC9.png)
 <div align="center">
 <i>U.C.9 Visualizza chiavi generate</i>
 </div>
@@ -329,7 +329,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza le chiave pubblica generata alla creazione del wallet
 - **Scenario principale**: L'utente dopo essere entrato nella suo wallet personale visualizza le chiavi che sono state generate alla creazione del wallet stesso
 
-![U.C.9.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC9_1.png)
+![U.C.9.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC9_1.png)
 <div align="center">
 <i>U.C.9.1 Visualizza chiave pubblica</i>
 </div>
@@ -341,7 +341,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Scenario principale**: L'utente dopo essere entrato nella suo wallet personale visualizza le chiavi che sono state generate alla creazione del wallet stesso. 
 - **Commento sviluppatore**: *(Piccola nota, la chiave privata non va mostrata così facilmente tuttavia è stato fatto solo a scopo didattico)*
 
-![U.C.9.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC9_2.png)
+![U.C.9.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC9_2.png)
 <div align="center">
 <i>U.C.9.2 Visualizza chiave privata</i>
 </div>
@@ -353,7 +353,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Scenario principale**: L'utente dopo essere entrato nella suo wallet personale visualizza visualizza una lista di wallet con cui poter interagire
 - **Inclusioni**: U.C.10.1
 
-![U.C.10](https://github.com/SerpenTaki/key_wallet_app/blob/main/CasiUso/UseCaseImg/UC10.png?raw=true)
+![U.C.10](https://github.com/SerpenTaki/key_wallet_app/blob/main/Diagrammi/CasiUso/UseCaseImg/UC10.png?raw=true)
 <div align="center">
 <i>U.C.10 Visualizza lista chat</i>
 </div>
@@ -364,7 +364,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza una lista di wallet con cui poter interagire
 - **Scenario principale**: L'utente dopo essere entrato nella suo wallet personale visualizza visualizza una lista di wallet con cui poter interagire
 
-![U.C.10.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC10_1.png)
+![U.C.10.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC10_1.png)
 <div align="center">
 <i>U.C.10.1 Visualizza nome wallet contatto</i>
 </div>
@@ -375,7 +375,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza una schermata di conversazione con un altro wallet
 - **Scenario principale**: L'utente dopo aver selezionato un wallet con cui interagire avvia una conversazione con quest'ultimo
 
-![U.C.11](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC11.png)
+![U.C.11](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC11.png)
 <div align="center">
 <i>U.C.11 Visualizza conversazione</i>
 </div>
@@ -386,7 +386,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza una schermata di conversazione con un altro wallet in cui sono presenti sia i messaggi che l'utente stesso invia sia quelli che esso riceve
 - **Scenario principale**: L'utente dopo aver selezionato un wallet con cui interagire avvia una conversazione con quest'ultimo
 
-![U.C.11.1, U.C.11.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/U.C.11_1_2.png)
+![U.C.11.1, U.C.11.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/U.C.11_1_2.png)
 <div align="center">
 <i>U.C.11.1, U.C.11.2 Visualizza messaggi inviati/ricevuti</i>
 </div>
@@ -397,7 +397,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente scrive un messaggio che può visualizzare in tempo reale
 - **Scenario principale**: L'utente dopo aver selezionato un wallet con cui interagire avvia una conversazione con quest'ultimo
 
-![U.C.12](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC12.png)
+![U.C.12](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC12.png)
 <div align="center">
 <i>U.C.12 Scrivi messaggio</i>
 </div>
@@ -408,7 +408,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente invia un messaggio all'altro wallet
 - **Scenario principale**: L'utente dopo aver selezionato un wallet con cui interagire avvia una conversazione con quest'ultimo
 
-![U.C.13](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC13.png)
+![U.C.13](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC13.png)
 <div align="center">
 <i>U.C.13 Invia messaggio</i>
 </div>
@@ -419,7 +419,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente viene avvisato che non possedendo la chiave privata non può accedere al wallet
 - **Scenario principale**: L'utente guardando la sua lista di wallet ne seleziona uno di cui non possiede la chiave privata e viene invitato a usare il dispositivo dove la creazione del wallet è avvenuta
 
-![U.C.14](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC14.png)
+![U.C.14](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC14.png)
 <div align="center">
 <i>U.C.14 Visualizza pagina errore</i>
 </div>
@@ -430,7 +430,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente elimina la chiave privata dal wallet selezionato e esce dalla sezione privata
 - **Scenario principale**: L'utente desidera eliminare la chiave privata dal dispositivo, quindi viene avvertito dei rischi e dopo una seconda conferma torna alla schermata della lista wallet
 
-![U.C.15](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC15.png)
+![U.C.15](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC15.png)
 <div align="center">
 <i>U.C.15 Elimina chiave privata dal dispositivo</i>
 </div>
@@ -441,7 +441,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente ricerca il wallet desiderato e ottiene ciò che desidera
 - **Scenario principale**: L'utente desidera interagire con un altro wallet pertanto lo ricerca e inizia ad interagire con questo
 
-![U.C.16](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC16.png)
+![U.C.16](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC16.png)
 <div align="center">
 <i>U.C.16 Ricerca Wallet</i>
 </div>
@@ -452,7 +452,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente ricerca il wallet desiderato e ottiene ciò che desidera
 - **Scenario principale**: L'utente desidera interagire con un altro wallet pertanto lo ricerca inserendo una mail oppure lo ricerca scansionando un documento tramite lettore NFC e inizia ad interagire con questo
 
-![U.C.16.1 U.C,16.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC16_1_2.png)
+![U.C.16.1 U.C,16.2](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC16_1_2.png)
 <div align="center">
 <i>U.C.16.1 e U.C.16.2 Ricerca Wallet tramite email/password</i>
 </div>
@@ -463,7 +463,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza i wallet che stava cercando
 - **Scenario principale**: L'utente che ha effettuato la ricerca visualizza una lista di wallet desiderati
 
-![U.C.17](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC17.png)
+![U.C.17](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC17.png)
 <div align="center">
 <i>U.C.17 Visualizza lista wallet ricercati</i>
 </div>
@@ -474,7 +474,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente visualizza il wallet che stava cercando
 - **Scenario principale**: L'utente che ha effettuato la ricerca visualizza nella lista di wallet desiderati il wallet singolo da lui cercato
 
-![U.C.17](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC17_1.png)
+![U.C.17](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC17_1.png)
 <div align="center">
 <i>U.C.17.1 Visualizza singolo wallet trovato</i>
 </div>
@@ -485,7 +485,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente recupera il wallet e lo riesce ad usare sul dispositivo
 - **Scenario principale**: L'utente che possiede un wallet ma non ha la chiave privata salvata sul dispositivo riesce a recuperare il wallet e a riutilizzarlo
 
-![U.C.18](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC18.png)
+![U.C.18](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC18.png)
 <div align="center">
 <i>U.C.18 Visualizza singolo wallet trovato</i>
 </div>
@@ -496,7 +496,7 @@ U.C.5.4 Visualizza colorewallet scelto alla creazione
 - **Postcondizioni**: L'utente recupera il wallet inserendo la chiave privata e lo riesce ad usare sul dispositivo
 - **Scenario principale**: L'utente che possiede un wallet ma non ha la chiave privata salvata sul dispositivo riesce a recuperare il wallet e a riutilizzarlo
 
-![U.C.18.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/CasiUso/UseCaseImg/UC18_1.png)
+![U.C.18.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/CasiUso/UseCaseImg/UC18_1.png)
 <div align="center">
 <i>U.C.18 Visualizza singolo wallet trovato</i>
 </div>
