@@ -242,12 +242,18 @@ Mostriamo qui l'organizzazione delle cartelle del progetto:
 </div>
 
 ### 3.4.2 Strato di presentazione (*presentation layer*)
-È il livello più esterno della nostra architettura e interagisce direttamente con il client ed è composto principalmente da **Widget**. In particolare nella cartella *screens* troviamo i widget che rappresentano intere schermate dell'app. Nella cartella *widgets* troviamo invece componenti riutilizzabili in diversi punti dell'applicazione.
+È il livello più esterno della nostra architettura e interagisce direttamente con il client ed è composto principalmente da **Widget**. In particolare nella cartella *screens* troviamo i widget che rappresentano intere schermate dell'applicazione. Nella cartella *widgets* troviamo invece componenti riutilizzabili in diversi punti dell'applicazione.
 
 #### 3.4.2.1 Design delle schermate
-La prima fase di progettazione del Livello di Presentazione è stata dedicata alla progettazione dell'esperienza utente e dell'interfaccia utente **(UX, UI)**.
+La prima fase di progettazione del Livello di Presentazione è stata dedicata all'esperienza utente e all'interfaccia utente **(UX, UI)**.
 Per garantire un'interfaccia intuitiva per il target di riferimento è stato adottato un approccio iterativo basato sulla creazione di disegni schematici. I disegni sono stati realizzati direttamente su tablet permettendo una prototipazione rapida. Inoltre la progettazione è stata orientata prioritamente ai dispositivi mobili.
-//Inserire disegni
+
+<div align="center">
+
+![Img](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/SketchApplicazione.jpeg)
+
+*Img. Sketch iniziale dell'applicazione*
+</div>
 
 #### 3.4.2.2 Schema e logica di navigazione
 La figura sottoesposta illustra lo schema di navigazione dell'applicazione definendo le transizioni tra le pagine e i punti di accesso per gli utenti autenticati e quelli non autenticati. Il vettore delle frecce rappresenta il punto d'ingresso della schermata andando a definire quindi anche i diversi punti di uscita.
@@ -264,6 +270,30 @@ La figura sottoesposta illustra lo schema di navigazione dell'applicazione defin
 Per gestire la transizione tra le diverse schermate dell'applicazione, il Livello presentazione adotta il pattern **Route Generation** di Flutter. Garantendo così che la logica di instradamento sia centralizzata.
 La classe `RouteGenerator` è responsabile di instradare l'utente verso la pagina corretta in base alla rotta richiesta: il metodo `generateRoute(RouteSettings settings)` viene chiamato dal framework ogni volta che si utilizza il metodo `Navigator.pushNamed` restituendo la schermata corrispondente. Questa implementazione inoltre garantisce una robusta validazione del tipo di dato per gli argomenti richiesti da rotte specifiche assicurando che il dato necessario sia presente e del tipo corretto prima della creazione della pagina.
 
+```Dart
+class RouteGenerator{
+  static Route<dynamic> generateRoute(RouteSettings settings){
+    final args = settings.arguments; 
+
+    switch (settings.name){
+      case '\LandingPage':
+        return MaterialPageRoute(builder: (context) => LandingPage());
+      case '\AuthPage':
+      // ... Implementazione
+      // ...
+      case 'WalletPage':
+        if(args is Wallet){
+          return MaterialPageRoute(builder: WalletPage(wallet: args));
+        }
+        return _errorRoute();
+      //...
+      default:
+        return _errorRoute();
+    }
+  }
+}
+```
+
  **Gestione degli errori**
 
 Per garantire una migliore esperienza utente è stato definito un metodo `_errorRoute()` che viene invocato in due circostanze:
@@ -272,12 +302,27 @@ Per garantire una migliore esperienza utente è stato definito un metodo `_error
 
 In entrambi i casi il sistema non incorre a un *crash* ma indirizza l'utente verso una schermata di errore.
 
- **Vantaggi pattern adottato**
+La schermata di errore è stata definita come segue: 
+
+```Dart
+static Route<dynamic> _errorRoute(){
+  return MaterialPageRoute(
+    builder: (_) => Scaffold(
+      appBar: AppBar(title: Text('Errore')),
+      body: Center(
+        child: Text('Pagina non trovata o errore negli argomenti.'),
+      ),
+    )
+  );
+}
+```
+
+ **Vantaggi pattern di navigazione adottato**
 - **Centralizzazione**: Tutta la logica di instradamento è contenuta in un unico file, facilitando la manutenzione.
 - **Pulizia del codice**: Il codice di creazione delle rotte è rimosso dal widget principale e dai singoli widget delle pagine.
 - **Sicurezza**: La validazione degli argomenti previene errori a *runtime* dovuti a dati mancanti o errati.
 
-#### 3.4.3 Progettazione del livello di presentazione
+#### 3.4.2.3 Progettazione del livello di presentazione
 
 ![Img.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/Classi/PresentationLayer.png)
 <div align="center">
@@ -287,12 +332,13 @@ In entrambi i casi il sistema non incorre a un *crash* ma indirizza l'utente ver
 La figura illustra la struttura e le relazioni tra i componenti fondamentali del Front-End. Per massimizzare la chiarezza e facilitare la lettura delle dipendenze. 
 Nella parte superiore sono presenti i collegamenti alle interfacce dei servizi di cui discuteremo dopo. Mentre il resto del diagramma si concentra sulla descrizione delle schermate e dei widget utilizzate. 
 
-Ogni pagina furchè `KeyNotFound` viene instradata da `RouteGenerator` ???? (Controllo codice) omesso nello schema in quanto collegato a tutte le pagine. Ma nel caso di aggiunta o di eliminazione di una nuova pagina, anche la classe `RouteGenerator` sarà soggetta a modifica.
+Ogni pagina viene instradata da `RouteGenerator` omesso nel diagramma in quando collegato a tutte le pagine furchè `KeyNotFound`che rappresenta un oggetto di ritorno per la costruzione dello scaffold di `WalletPage` una pagina che ha diversi stati in base al caricamento e recupero della chiave privata dal dispositivo.
 
 **Convenzione cromatica**
 
+Per delimitare le **unità funzionali** del sistema. I widget e gli state che sono **internamente contenuti e utilizzati** da una schermata padre condividono lo stesso colore di sfondo. Di seguito si riporta una tabella che associa il colore alle schermate.
 
-Per delimitare le **unità funzionali** del sistema. I widget e gli state che sono **internamente contenuti e utilizzati** da una schermata padre condividono lo stesso colore di sfondo.
+<div align="center">
 
 **Colore** | **Schermate** 
 ---|---
@@ -304,22 +350,25 @@ Giallo | Pagina riservata del wallet
 Rosa | Pagina di ricerca e aggiunta contatti
 Arancione | Pagina dedicata alla funzionalità di messaggistica
 
-<div align="center">
+
 <i>Tabella convenzione cromatica</i>
 </div>
 
-## 3.5 Moduli
 
-## 4 Scelta dell'algoritmo di Crittografia
-## 4.2 Scopo
-## 4.3 Analisi
-## 4.4 Scelta
+## 3.4.3 Strato di logica (*logic layer*)
 
-# 5 Obiettivi di qualità
+## 3.4.4 Strato di persistenza (*data layer*)
 
-# 6 Tracciamento dei requisiti
-## 6.1 Tracciamento dei requisiti funzionali
-## 6.2 Tracciamento dei requisiti di vincolo
-## 6.3 Tracciamento dei requisiti di qualità
-## 6.4 Soddisfazione totale dei requisiti
+## 4 Scelta dell'algoritmo di crittografia
+
+## 5 Modulo Nfc
+
+
+# 6 Obiettivi di qualità
+
+# 7 Tracciamento dei requisiti
+## 7.1 Tracciamento dei requisiti funzionali
+## 7.2 Tracciamento dei requisiti di vincolo
+## 7.3 Tracciamento dei requisiti di qualità
+## 7.4 Soddisfazione totale dei requisiti
 
