@@ -74,16 +74,19 @@ Alcune funzionalità di firebase risultano essere a pagamento, e il modello di p
 `flutter_nfc_kit`| 3.6.0 | Plugin per fornire funzionalità NFC su Android, iOS 
 `ndef`| 0.3.4 | Plugin importato da `flutter_nfc_kit`che consente di codificare e decodificare i record NDEF (Near Field Communication Data Exchange Format) usato per scambiare i dati tramite NFC
 `flutter_colorpicker` | 1.1.0 | Plugin usato per il dialog di scelta del colore
+
+
 # 3 Architettura
 ## 3.1 Introduzione all'architettura
-### 3.1.1 Scopo e obiettivi
 La presente sezione ha lo scopo di fornire una visione d'insieme dell'architettura del sistema, evidenziandone i principi guida e le scelte progettuali che ne hanno determinato la struttura. In particolare, si intende:
 - Definire il contesto in cui opera il sistema, evidenziando i requisiti funzionali e non funzionali che hanno condotto alla scelta di una specifica architettura.
 - Orientare i lettori verso una comprensione chiara delle componenti principali e delle interazioni che caratterizzano il sistema.
 - Porre le basi per la discussione delle scelte di design, evidenziando come queste possano rispondere alle esigenze di scalabilità, sicureza, manutenibilità e performance
 - Descrivere le motivazioni alla base delle scelte tecnologiche e dei modelli architetturali adottati.
+
 ## 3.2 Scelta dell'architettura di sistema
 La progettazione dell'architettura è stata guidata da una serie di fattori, tra cui la natura dell'applicazione, il volume di traffico previsto, i costi di sviluppo e manutenzione e la necessità di scalabilità.
+
 ### 3.2.1 Analisi delle architetture
 L'analisi delle possibili architetture di sistema ha portato alla valutazione di diversi approcci, con particolare focus sull'architettura monolitica, che meglio si adatta alle caratteristiche e ai requisiti del progetto.
 
@@ -102,8 +105,33 @@ Una architettura monolitica si basa su un'unica codebase che incorpora tutti i c
 - **Maggiore impatto degli errori**: Un bug in una parte dell'applicazione può compromettere l'intero sistema.
 - **Difficoltà nell'adozione di nuove tecnologie**: L'aggiornamento di singole parti è complesso poiché l'intero stack è integrato.
 
-### 3.2.3 Conclusioni
-La scelta finale è ricaduta sull'architettura monolitica, considerando la natura del progetto e i suoi requisiti specifici. Questa decisione è supportata dalla necessità di validare rapidamente l'idea e dalla relativa semplicità del sistema da implementare. 
+### 3.2.3 Architettura a microservizi
+L'architettura a microservizi suddivide il sistema in componenti indipendenti, ognuno responsabile di una funzionalità specifica. Ogni microservizio comunica con gli altri attraverso API, permettendo un alto grado di indipendenza e flessibilità.
+#### Vantaggi
+- **Scalabilità orizzontale**: Ogni microservizio può essere scalato indipendentemente.
+- **Flessibilità nello sviluppo**: Permette l'adozione di tecnologie diverse per ciascun servizio.
+- **Maggiore resilienza**: Un errore in un microservizio non compromette l'intero sistema
+- **Facilità di manutenzione**:  È possibile distribuire gli aggiornamenti senza dover ripubblicare l'intera applicazione
+#### Svantaggi
+- **Maggiore complessità gestionale**: L'orchestrazione dei microservizi richiede strumenti avanzati.
+- **Comunicazione tra servizi**: Introduce latenza e potenziali colli di bottiglia
+- **Deployment più complesso**: Coordinare il rilascio di più servizi è più oneroso.
+- **Costi di sviluppo più elevati**: La frammentazione del sistema richiede maggiore sforzo di progettazione e testing.
+
+### 3.2.4 Architettura esagonale
+L'architettura esagonale è un pattern architetturale con l'obiettivo di rendere il software più flessibile, testabile e indipendente dalle tecnologie esterne. Si enfatizza la separazione tra logica di business e le interfacce di comunicazione con il mondo esterno.
+Si basa su tre concetti chiave:
+- **Isolamento della logica di business**: Il *core* dell'applicazione è indipendente dai dettagli implementativi esterni.
+- **Utilizzo di porte e adattatori**: Le *porte* definiscono le interfacce per la comunicazione tra il *core* e il mondo esterno, mentre gli *adattatori* implementano queste interfacce per specifiche tecnologie.
+- **Sostituibilità delle dipendenze**: È possibile cambiare database, framework web o altre dipendenze senza impattare il core.
+
+### 3.2.5 Conclusioni
+La scelta definitiva per lo sviluppo del progetto è ricaduta sull'architettura monolitica, considerando la sua natura e i suoi requisiti specifici. Questa decisione è stata motivata dai seguenti fattori chiave, che supportano l'obiettivo primario di una rapida validazione dell'idea e di un'implementazione efficiente:
+- **Priorità alla rapidità di sviluppo**: l'utilizzo di una codebase unica elimina la complessità della gestione di servizi distribuiti facilitando le iterazioni. Inoltre ci consente di convalidare le funzionalità fondamentali nel minor tempo possibile.
+- **Ottimizzazione della gestione e manutenzione**: un sistema monolitico offre una maggiore semplicità operativa rispetto a una architettura a microservizi. La fase di *debugging, testing* e *deployment* è più diretta e questo riduce i costi e le complessità legate alla manutenzione.
+- **Scalabilità controllata e requisiti di carico utente limitato**: dato che l'applicazione è destinata a servire un numero circoscritto e limitato di utenti, le sfide di scalabilità orizzontale complesse tipiche dei sistemi ad alto traffico sono mitigati. 
+
+L'approccio monolitico è la soluzione più pragmatica ed efficiente per l'attuale fase progettuale, bilanciando in modo ottimale la velocità di implementazione con le esigenze operative del progetto.
 
 ## 3.3 Particolarità del linguaggio Dart
 Prima di presentare i diagrammi dei vari livelli dell'architettura monolitica, è utile chiarire alcuni concetti di **programmazione orientata agli oggetti (OOP)** in **Dart**, che differiscono dal comportamento di linguaggi come Java, in particolare per quanto riguarda interfacce e classi astratte.
@@ -197,11 +225,88 @@ class HomePage extends BaseScreen {
 ### 3.3.3 Scelte architetturali
 Nell'applicazione applichiamo queste distinzioni in modo mirato:
 - **Logica di Business**
- - Utilizziamo **interfacce esplicite** garantendo **disaccoppiamento** delle componenti che la gestiscono, che sono le parti del sistema più soggette a potenziali cambiamenti
+  - Utilizziamo **interfacce esplicite** garantendo **disaccoppiamento** delle componenti che la gestiscono, che sono le parti del sistema più soggette a potenziali cambiamenti
 - **Presentazione (UI)**
- - Sfruttiamo l'astrazione e la composizione del framework **Flutter** che è basato sulla gerarchia di classi `Widget` con stato e senza stato.
+  - Sfruttiamo l'astrazione e la composizione del framework **Flutter** che è basato sulla gerarchia di classi `Widget` con stato e senza stato.
 
 ## 3.4 Architettura di sistema
+### 3.4.1 Architettura monolitica a tre strati 
+L'architettura selezionata per il sistema è di tipo **monolitico** con una stratificazione logica a **tre livelli (three-tier)**. Questa scelta progettuale mira a garantire una chiara **separazione delle responsabilità (Separation of Concerns - SoC)**. 
+Mostriamo qui l'organizzazione delle cartelle del progetto:
+
+<div align="center">
+
+![Img](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/Package/struttura.png)
+
+*Img. Organizzazione cartelle progetto*
+</div>
+
+### 3.4.2 Strato di presentazione (*presentation layer*)
+È il livello più esterno della nostra architettura e interagisce direttamente con il client ed è composto principalmente da **Widget**. In particolare nella cartella *screens* troviamo i widget che rappresentano intere schermate dell'app. Nella cartella *widgets* troviamo invece componenti riutilizzabili in diversi punti dell'applicazione.
+
+#### 3.4.2.1 Design delle schermate
+La prima fase di progettazione del Livello di Presentazione è stata dedicata alla progettazione dell'esperienza utente e dell'interfaccia utente **(UX, UI)**.
+Per garantire un'interfaccia intuitiva per il target di riferimento è stato adottato un approccio iterativo basato sulla creazione di disegni schematici. I disegni sono stati realizzati direttamente su tablet permettendo una prototipazione rapida. Inoltre la progettazione è stata orientata prioritamente ai dispositivi mobili.
+//Inserire disegni
+
+#### 3.4.2.2 Schema e logica di navigazione
+La figura sottoesposta illustra lo schema di navigazione dell'applicazione definendo le transizioni tra le pagine e i punti di accesso per gli utenti autenticati e quelli non autenticati. Il vettore delle frecce rappresenta il punto d'ingresso della schermata andando a definire quindi anche i diversi punti di uscita.
+
+<div align="center">
+
+![Img](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/Sitemap.png)
+
+*Img. Sitemap*
+</div>
+
+**Instradamento**
+
+Per gestire la transizione tra le diverse schermate dell'applicazione, il Livello presentazione adotta il pattern **Route Generation** di Flutter. Garantendo così che la logica di instradamento sia centralizzata.
+La classe `RouteGenerator` è responsabile di instradare l'utente verso la pagina corretta in base alla rotta richiesta: il metodo `generateRoute(RouteSettings settings)` viene chiamato dal framework ogni volta che si utilizza il metodo `Navigator.pushNamed` restituendo la schermata corrispondente. Questa implementazione inoltre garantisce una robusta validazione del tipo di dato per gli argomenti richiesti da rotte specifiche assicurando che il dato necessario sia presente e del tipo corretto prima della creazione della pagina.
+
+ **Gestione degli errori**
+
+Per garantire una migliore esperienza utente è stato definito un metodo `_errorRoute()` che viene invocato in due circostanze:
+1. **Rotta non definita**: se il nome della rotta non corrisponde a nessuna di quelle definite nella classe.
+2. **Argomenti non corrispondenti**: se gli argomenti passati insieme alla rotta non superano il controllo esplicito sul dato atteso (`if(args is String)`).
+
+In entrambi i casi il sistema non incorre a un *crash* ma indirizza l'utente verso una schermata di errore.
+
+ **Vantaggi pattern adottato**
+- **Centralizzazione**: Tutta la logica di instradamento è contenuta in un unico file, facilitando la manutenzione.
+- **Pulizia del codice**: Il codice di creazione delle rotte è rimosso dal widget principale e dai singoli widget delle pagine.
+- **Sicurezza**: La validazione degli argomenti previene errori a *runtime* dovuti a dati mancanti o errati.
+
+#### 3.4.3 Progettazione del livello di presentazione
+
+![Img.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/Classi/PresentationLayer.png)
+<div align="center">
+<i>Img. Diagramma delle classi dello strato di presentazione</i>
+</div>
+
+La figura illustra la struttura e le relazioni tra i componenti fondamentali del Front-End. Per massimizzare la chiarezza e facilitare la lettura delle dipendenze. 
+Nella parte superiore sono presenti i collegamenti alle interfacce dei servizi di cui discuteremo dopo. Mentre il resto del diagramma si concentra sulla descrizione delle schermate e dei widget utilizzate. 
+
+Ogni pagina furchè `KeyNotFound` viene instradata da `RouteGenerator` ???? (Controllo codice) omesso nello schema in quanto collegato a tutte le pagine. Ma nel caso di aggiunta o di eliminazione di una nuova pagina, anche la classe `RouteGenerator` sarà soggetta a modifica.
+
+**Convenzione cromatica**
+
+
+Per delimitare le **unità funzionali** del sistema. I widget e gli state che sono **internamente contenuti e utilizzati** da una schermata padre condividono lo stesso colore di sfondo.
+
+**Colore** | **Schermate** 
+---|---
+Blu | Autenticazione
+Rosso | Pagina di navigazione iniziale
+Verde | Pagina di creazione del Wallet
+Azzurro | Pagina di recupero del Wallet
+Giallo | Pagina riservata del wallet
+Rosa | Pagina di ricerca e aggiunta contatti
+Arancione | Pagina dedicata alla funzionalità di messaggistica
+
+<div align="center">
+<i>Tabella convenzione cromatica</i>
+</div>
 
 ## 3.5 Moduli
 
