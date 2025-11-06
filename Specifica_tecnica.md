@@ -241,7 +241,7 @@ Mostriamo qui l'organizzazione delle cartelle del progetto:
 *Img. Organizzazione cartelle progetto*
 </div>
 
-### 3.4.2 Strato di presentazione (*presentation layer*)
+### 3.4.2 Strato di presentazione (**presentation layer**)
 È il livello più esterno della nostra architettura e interagisce direttamente con il client ed è composto principalmente da **Widget**. In particolare nella cartella *screens* troviamo i widget che rappresentano intere schermate dell'applicazione. Nella cartella *widgets* troviamo invece componenti riutilizzabili in diversi punti dell'applicazione.
 
 #### 3.4.2.1 Schema e logica di navigazione
@@ -286,6 +286,7 @@ class RouteGenerator{
  **Gestione degli errori**
 
 Per garantire una migliore esperienza utente è stato definito un metodo `_errorRoute()` che viene invocato in due circostanze:
+
 1. **Rotta non definita**: se il nome della rotta non corrisponde a nessuna di quelle definite nella classe.
 2. **Argomenti non corrispondenti**: se gli argomenti passati insieme alla rotta non superano il controllo esplicito sul dato atteso (`if(args is String)`).
 
@@ -344,20 +345,94 @@ Arancione | Pagina dedicata alla funzionalità di messaggistica
 </div>
 
 
-## 3.4.3 Strato di logica (*logic layer*)
+### 3.4.3 Strato di logica (**logic layer**)
+In questo livello risiede la **logica di business**, ovvero l’implementazione delle regole di dominio, dei processi applicativi e della gestione dei flussi operativi tra lo **strato di presentazione** e quello di **accesso ai dati**.
 
-## 3.4.4 Strato di persistenza (*data layer*)
+Nel presente progetto, ogni servizio è progettato con una responsabilità chiara e ben definita, in conformità ai principi di **Single Responsibility** e **Separation of Concerns**.
 
-## 4 Scelta dell'algoritmo di crittografia
+### 3.4.3.1 Astrazione tramite Interfacce
+L’utilizzo di **interfacce** consente di disaccoppiare i componenti della UI dalle implementazioni concrete dei servizi, esponendo soltanto il contratto che ciascun servizio deve rispettare.
+```Dart
+//i_secure_storage.dart
+abstract class ISecureStorage {
 
-## 5 Modulo Nfc
+  Future<void> writeSecureData(String key, String value);
 
+  Future<String?> readSecureData(String key);
 
-# 6 Obiettivi di qualità
+  Future<void> deleteSecureData(String key);
+}
 
-# 7 Tracciamento dei requisiti
-## 7.1 Tracciamento dei requisiti funzionali
-## 7.2 Tracciamento dei requisiti di vincolo
-## 7.3 Tracciamento dei requisiti di qualità
-## 7.4 Soddisfazione totale dei requisiti
+//wallet_page.dart
+ISecureStorage? _secureStorage;
+    // ...
+_secureStorage = Provider.of<ISecureStorage>(context);
+```
+Questo approccio ci offre diversi vantaggi:
+- **Disaccoppiamento:** l’interfaccia utente non dipende dalle implementazioni concrete della logica, permettendo di sostituirle o modificarle senza impatti sul livello di presentazione.
+- **Testabilità**:è possibile utilizzare implementazioni *mock* per testare il comportamento dei componenti in modo isolato.
+
+### 3.4.3.2 Service Locator tramite provider
+L’iniezione delle dipendenze è gestita tramite il package provider, che funge da **Service Locator** per l’intero progetto. In questo modo, la UI non istanzia direttamente i servizi, ma li ottiene tramite il contesto fornito dal provider.
+
+```Dart
+//wallet_page.dart
+ISecureStorage? _secureStorage;
+    // ...
+_secureStorage = Provider.of<ISecureStorage>(context);
+```
+In questo caso invece di creare un istanza nella UI del servizio possiamo direttamente richiederla al provider dichiarato nel main
+```Dart
+// main.dart
+runApp(
+    MultiProvider(
+        providers: [
+          Provider<ISecureStorage>(create: (_) => SecureStorage()),
+          ChangeNotifierProvider<IWalletService>(create: (_) => WalletService()),
+          Provider<IAuth>(create: (_) => Auth()),
+          Provider<IChatService>(create: (_) => ChatService()),
+          Provider<IContactService>(create: (_) => ContactService()),
+          Provider<IRecoverService>(create: (_) => RecoverService()),
+          Provider<INfcService>(create: (_) => NfcServices()),
+        ],
+        child: const  MyApp(),
+    )
+  );
+```
+Questa configurazione permette di:
+- **Centralizzare** la definizione delle dipendenze;
+- **Semplificare** la sostituzione dei servizi;
+
+### 3.4.3.3 Progettazione del livello di logica;
+*Inserisci diagramma*
+
+### 3.4.4 Strato di persistenza (**data layer**)
+Lo **strato di persistenza** è responsabile della gestione, memorizzazione e recupero dei dati dell'applicazione.
+Per questa applicazione lo strato di persistenza è composto da due fonti di dati principali:
+1. **Storage locale sicuro**
+   - Usato principalmente dal servizio di `SecureStorage`;
+   - Ha lo scopo di salvare i dati nel **KeyStore** di *Android* e nel **Keychain** di *iOS* garantendo che le chiavi private non lascino il dispositivo e siano protette da accessi non autorizzati.
+2. **Database remoto**
+   - Firebase viene usato per salvare i metadati dei wallet: il nome, il colore, la chiave pubblica, l'ID dell'utente associato, ecc. Questo permette a un utente di vedere la propria lista di wallet su più dispositivi dopo aver effettuato il login.
+
+### 3.4.4.1 Wallet
+Wallet (in models/wallet.dart): Questa classe definisce la struttura dei dati di un wallet (nome, colore, chiave pubblica, localKeyIdentifier, etc.). È l'oggetto che viene scambiato tra la UI e i servizi. Il campo localKeyIdentifier è fondamentale: è la "chiave" che collega il metadato del wallet su Firebase alla chiave privata corrispondente salvata nello storage sicuro del dispositivo. //Modifica
+*Inserisci schema*
+### 3.4.4.2 Flusso di dati (ciclo di vita di wallet)
+*Inserisci diagramma*
+### 3.4.4.3 Repository Pattern
+Il progetto adotta un'architettura simile al **Repository pattern** dove:
+- La UI non è a conoscenza di come o dove i dati vengano salvati;
+- Le interazioni avvengono tramite **interfacce astratte** `IWalletService` o `ISecureStorage`
+Questa architettura offre dei vantaggi come **disaccoppiamento** e **scalabilità** ma ci permette anche di ottenere una netta separazione tra **dati sensibili** e **metadati**.
+
+# 4 Scelta dell'algoritmo di crittografia
+
+# 5 Modulo Nfc
+
+# 6 Tracciamento dei requisiti
+## 6.1 Tracciamento dei requisiti funzionali
+## 6.2 Tracciamento dei requisiti di vincolo
+## 6.3 Tracciamento dei requisiti di qualità
+## 6.4 Soddisfazione totale dei requisiti
 
