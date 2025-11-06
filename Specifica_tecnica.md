@@ -244,18 +244,7 @@ Mostriamo qui l'organizzazione delle cartelle del progetto:
 ### 3.4.2 Strato di presentazione (*presentation layer*)
 È il livello più esterno della nostra architettura e interagisce direttamente con il client ed è composto principalmente da **Widget**. In particolare nella cartella *screens* troviamo i widget che rappresentano intere schermate dell'applicazione. Nella cartella *widgets* troviamo invece componenti riutilizzabili in diversi punti dell'applicazione.
 
-#### 3.4.2.1 Design delle schermate
-La prima fase di progettazione del Livello di Presentazione è stata dedicata all'esperienza utente e all'interfaccia utente **(UX, UI)**.
-Per garantire un'interfaccia intuitiva per il target di riferimento è stato adottato un approccio iterativo basato sulla creazione di disegni schematici. I disegni sono stati realizzati direttamente su tablet permettendo una prototipazione rapida. Inoltre la progettazione è stata orientata prioritamente ai dispositivi mobili.
-
-<div align="center">
-
-![Img](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/SketchApplicazione.jpeg)
-
-*Img. Sketch iniziale dell'applicazione*
-</div>
-
-#### 3.4.2.2 Schema e logica di navigazione
+#### 3.4.2.1 Schema e logica di navigazione
 La figura sottoesposta illustra lo schema di navigazione dell'applicazione definendo le transizioni tra le pagine e i punti di accesso per gli utenti autenticati e quelli non autenticati. Il vettore delle frecce rappresenta il punto d'ingresso della schermata andando a definire quindi anche i diversi punti di uscita.
 
 <div align="center">
@@ -322,7 +311,7 @@ static Route<dynamic> _errorRoute(){
 - **Pulizia del codice**: Il codice di creazione delle rotte è rimosso dal widget principale e dai singoli widget delle pagine.
 - **Sicurezza**: La validazione degli argomenti previene errori a *runtime* dovuti a dati mancanti o errati.
 
-#### 3.4.2.3 Progettazione del livello di presentazione
+#### 3.4.2.2 Progettazione del livello di presentazione
 
 ![Img.1](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/Classi/PresentationLayer.png)
 <div align="center">

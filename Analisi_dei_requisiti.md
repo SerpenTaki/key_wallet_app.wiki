@@ -58,7 +58,18 @@ Contestualemente verranno generate una coppia di chiavi:
 - **Interfaccia utente interattiva**: L'applicazione deve garantire un'esperienza d'uso **fluida e intuitiva**. E dovrà essere ottimizzata per il dispositivo mobile.
 - **Compatibilità multi-dispositivo**: La piattaforma deve essere pienamente **disponibile e funzionale** sui dispositivi mobili con sistema operativo **Android** e **iOS** garantendo un'esperienza coerente su entrambe le piattaforme.
 
-## 2.5 Utenti finali
+## 2.5 Design delle schermate e sketch
+La prima fase di progettazione è stata dedicata all'esperienza utente e all'interfaccia utente **(UX, UI)**.
+Per garantire un'interfaccia intuitiva per il target di riferimento è stato adottato un approccio iterativo basato sulla creazione di disegni schematici. I disegni sono stati realizzati direttamente su tablet permettendo una prototipazione rapida. Inoltre la progettazione è stata orientata prioritamente ai dispositivi mobili.
+
+<div align="center">
+
+![Img](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/SketchApplicazione.jpeg)
+
+*Img. Sketch iniziale dell'applicazione*
+</div>
+
+## 2.6 Utenti finali
 Gli utenti finali sono definiti come individui che necessitano di una piattaforma **sicura e privata** per la gestione delle proprie risorse crittografiche e per la comunicazione.
 
 # 3 Casi d'uso
