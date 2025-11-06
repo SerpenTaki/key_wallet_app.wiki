@@ -541,7 +541,7 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
   - **RQD2**: requisito di qualità desiderabile numero 2
   - **RVF3**: requisito di vincolo facoltativo numero 3
 
-## 4.3 Requisiti funzionali // da revisionare fino a 4.7
+## 4.3 Requisiti funzionali 
 **Codice**|**Fonte**|**Descrizione**
 ---|---|---
 **RFO1** | Piano di lavoro | Sviluppo dell'applicazione per piattaforma mobile
@@ -549,12 +549,14 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 **RFO3** | Piano di lavoro | Generazione ed Eliminazione di Wallet contenenti le coppie di chiavi
 **RFO4** | Piano di lavoro | Implementazione della parte di login/registrazione usando come appoggio un database *(Firebase)*.
 **RFD5** | Piano di lavoro | Riuscire a criptare un messaggio inserito nell'applicazione dall'utente tramite la chiave pubblica contenuta nel wallet
-**RFD6** | Piano di lavoro | Riuscire a decriptare un messaggio tramite una chiave privata di un altro utente
+**RFD6** | Piano di lavoro | Riuscire a decriptare un messaggio tramite una chiave privata personale
 **RFF7** | Piano di lavoro, riunioni interne, studio comunicazione tra dispositivi NFC | Implementazione di un meccanismo di lettura dei chip RFID contenuto nei passaporti e nelle CIE
 **RFO8** | Riunioni interne, analisi, studio di flutter | Implementazione di un database che gestisca le informazioni pubbliche dei wallet
 **RFO9** | Riunioni interne, analisi, studio di flutter | Implementazione di un meccanismo di storage sicuro che permetta agli utenti di salvare le chiavi private in modo sicuro sul dispositivo
 **RFD10** | Riunioni interne | Implementazione di una chat in tempo reale che permetta lo scambio di messaggi tra wallet di cui si condividono le chiavi pubbliche
 **RFD11** | studio firebase, studio flutter | Crittografare le conversazioni in modo tale che non vengano visualizzate in caso di leak
+**RFD12** | Riunioni interne | Implementazione di un meccanismo di recupero wallet
+**RFD13** | Riunioni interne | Ricerca utente per le conversazioni
 
 <div align="center">
 <i>Tabella 1. Requisiti funzionali</i>
@@ -585,7 +587,6 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 **RVO7** | Riunione interna | L'applicazione deve poter respingere l'uso dello stesso documento per creare un wallet sullo stesso account
 **RVF8** | Riunione interna, Piano di lavoro | L'applicazione deve poter respingere l'uso di tag nfc senza valenza legale come tessera palestra o bus
 **RVO9** | Riunione interna | L'applicazione deve utilizzare la libreria [flutter_nfc_kit](https://pub.dev/packages/flutter_nfc_kit) per la lettura del tag nfc
-**RVO10** | studio di flutter | L'applicazione deve utilizzare i [provider](https://pub.dev/packages/provider) per la gestione dei wallet 
 
 <div align="center">
 <i>Tabella 3. Requisiti di vincolo</i>
@@ -608,6 +609,9 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 **RFO9** | Riunioni interne, analisi, studio di flutter
 **RFD10** | Riunioni interne
 **RFD11** | studio firebase, studio flutter
+**RFD12** | Riunioni interne
+**RFD13** | Riunioni interne
+**RFD11** | studio firebase, studio flutter
 **RQO1** | Piano di lavoro
 **RQO2** | Piano di lavoro
 **RQO3** | Piano di lavoro
@@ -620,7 +624,7 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 **RVO5** | Riunione interna, studio di datt
 **RVF6** | Riunione interna
 **RVO7** | Riunione interna
-**RVF8** | Riunione interna
+**RVF8** | Riunione interna, Piano di lavoro
 **RVO9** | Riunione interna
 
 <div align="center">
@@ -660,6 +664,14 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 **U.C.12** | **RFD5, RFD6, RFO8, RFD11, RVO5, RVO3**
 **U.C.13** | **RFD5, RFD6, RFO8, RFD11, RVO5, RVO3**
 **U.C.14** | **RFO9,RVO4**
+**U.C.15** | **RFO2, RFO3, RFO9, RFD12**
+**U.C.16** | **RFF7, RFO8, RFD13**
+**U.C.16.1** | **RFF7, RFO8, RFD13**
+**U.C.16.2** | **RFF7, RFO8, RFD13**
+**U.C.17** |  **RFF7, RFO8, RFD13**
+**U.C.17.1** |  **RFF7, RFO8, RFD13**
+**U.C.18** | **RFO2, RFO3, RFD5, RFD6, RFF7, RFO8, RFD12**
+**U.C.18.1** |  **RFO2, RFO3, RFD5, RFD6, RFF7, RFO8, RFD12**
 
 <div align="center">
 <i>Tabella 5. Caso d'uso - Requisito</i>
@@ -669,9 +681,9 @@ I requisiti sono codificati come segue: **R[Tipo][Importanza][Numero]**:
 
 **Tipologia** | **Obbligatori** | **Desiderabili** | **Facoltativi** | **Totali**
 ---|---|---|---|---
-Funzionali | 6 | 4 | 1 | 11
+Funzionali | 6 | 6 | 1 | 13
 Qualitativi | 5 | 0 | 0 | 5
-Vincolo | 8 | 0 | 2 | 10
+Vincolo | 7 | 0 | 2 | 9
 
 <div align="center">
 <i>Tabella 6. Riepilogo</i>
