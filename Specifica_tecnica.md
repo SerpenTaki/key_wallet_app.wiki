@@ -409,21 +409,101 @@ Questa configurazione permette di:
 ### 3.4.4 Strato di persistenza (**data layer**)
 Lo **strato di persistenza** è responsabile della gestione, memorizzazione e recupero dei dati dell'applicazione.
 Per questa applicazione lo strato di persistenza è composto da due fonti di dati principali:
+
 1. **Storage locale sicuro**
    - Usato principalmente dal servizio di `SecureStorage`;
    - Ha lo scopo di salvare i dati nel **KeyStore** di *Android* e nel **Keychain** di *iOS* garantendo che le chiavi private non lascino il dispositivo e siano protette da accessi non autorizzati.
 2. **Database remoto**
-   - Firebase viene usato per salvare i metadati dei wallet: il nome, il colore, la chiave pubblica, l'ID dell'utente associato, ecc. Questo permette a un utente di vedere la propria lista di wallet su più dispositivi dopo aver effettuato il login.
+   - Firebase viene usato per salvare i metadati dei wallet: il nome, il colore, la chiave pubblica, l'ID dell'utente associato. Questo permette a un utente di vedere la propria lista di wallet su più dispositivi dopo aver effettuato il login.
+
+![Img schema concettuale degli storage per il salvataggio dei wallet](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/SchemaAltoLivelloWallet.png)
+
+<div align="center">
+<i>schema concettuale degli storage per il salvataggio dei wallet</i>
+</div>
 
 ### 3.4.4.1 Wallet
-Wallet (in models/wallet.dart): Questa classe definisce la struttura dei dati di un wallet (nome, colore, chiave pubblica, localKeyIdentifier, etc.). È l'oggetto che viene scambiato tra la UI e i servizi. Il campo localKeyIdentifier è fondamentale: è la "chiave" che collega il metadato del wallet su Firebase alla chiave privata corrispondente salvata nello storage sicuro del dispositivo. //Modifica
-*Inserisci schema*
-### 3.4.4.2 Flusso di dati (ciclo di vita di wallet)
-*Inserisci diagramma*
-### 3.4.4.3 Repository Pattern
+La classe Wallet definisce la struttura dei dati di un wallet. Ognuno di questi è composto da un proprio id, da alcuni dati inseriti dall'utente come nome e colore e da campi dati del creatore del wallet quali: email e userId. Sono stati inseriti anche dei campi dati per il documento scansionato alla creazione quali hBytes e standard.
+
+Per aumentare il numero di informazioni in quanto in futuro si potrebbe pensare di fornire un suggerimento all'utente per andare a recuperare la chiave privata è stato creato il campo device che al momento indica il sistema operativo del dispositivo usato alla creazione. Il campo "balance" è stato inserito anche per questo per una funzione futura di scambio di denaro al momento non implementata. 
+
+La classe Wallet possiede altri campi dati in particolare una publicKey passata come stringa che verrà salvata sul Database e che permetterà di criptare i messaggi, e una localKeyIdentifier generata tramite la libreria [Uuid](https://pub.dev/packages/uuid) che ci permetterà di salvare in maniera sicura la chiave privata sul dispositivo.
+
+### 3.4.4.2 SecureStorage
+Per gestire il salvataggio sicuro della chiave privata sul dispositivo utilizziamo la libreria di [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage) questa libreria ci offre la possibilità di interagire con il [KeyStore](https://developer.android.com/privacy-and-security/keystore?hl=it) di Android e il [KeyChain](https://developer.apple.com/documentation/security/keychain-services#//apple_ref/doc/uid/TP30000897-CH203-TP1) di iOS. 
+Pertanto è stata creata una classe `SecureStorage`:
+```Dart
+class SecureStorage implements ISecureStorage {
+  final FlutterSecureStorage storage;
+
+  SecureStorage({FlutterSecureStorage? storage}) : storage = storage ?? const FlutterSecureStorage();
+
+  @override
+  Future<void> writeSecureData(String key, String value) async {
+    await storage.write(key: key, value: value);
+  }
+
+  @override
+  Future<String?> readSecureData(String key) async {
+    final value = await storage.read(key: key);
+    return value;
+  }
+
+  @override
+  Future<void> deleteSecureData(String key) async {
+    await storage.delete(key: key);
+  }
+}
+```
+
+Come è possibile leggere dal codice i metodi *write/delete/read* richiedono tutti il campo dati *key*. 
+Questo campo dati non è altro che il nostro *localKeyIdentifier* salvato sul database Firestore che fornisce la chiave al dispositivo di rintracciare sul suo spazio sicuro la **chiave privata** e di usarla per **decriptare** i messaggi **criptati** con la nostra chiave pubblica.
+
+L'applicazione fornisce anche un metodo per eliminare la chiave privata, questo si attiva in due casi specifici:
+
+1. L'**eliminazione definitiva del wallet**, che elimina il wallet sia dal database firebase, che la chiave privata dal dispositivo;
+
+2. L'**eliminazione della chiave privata** dal dispositivo in modo da passarla su un altro dispositivo;
+
+*Al momento per questioni temporali è stato implementato un sistema che permette di copiare la stringa della chiave privata ma si potrebbero utilizzare i servizi di scrittura su un tag nfc che permeterrebe all'utente di salvare la chiave privata su un tag Nfc facile da nascondere, e tramite lettura di recuperarlo in seguito.*
+
+### 3.4.4.3 Flusso di dati (ciclo di vita di wallet)
+In questa sezione tramite l'utilizzo di **diagrammi di attività** verrà mostrato il ciclo di vita di Wallet e l'interazione tra i vari layer.
+
+**Creazione di un nuovo wallet**
+![Img. ](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/newWallet.png)
+
+<div align="center">
+<i>Img. Diagramma delle attività creazione di un nuovo wallet</i>
+</div>
+
+**Eliminazione totale del wallet**
+![Img.](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/deleteWallet.png)
+
+<div align="center">
+<i>Img. Diagramma delle attività eliminazione totale del wallet</i>
+</div>
+
+**Eliminazione chiave privata dal wallet**
+![Img.](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/deletePrivateKeyWallet.png)
+
+<div align="center">
+<i>Img. Diagramma delle attività eliminazione chiave privata dal wallet</i>
+</div>
+
+**Recupero del wallet sul dispositivo**
+
+![Img.](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/recoverWallet.png)
+
+<div align="center">
+<i>Img. Diagramma delle attività recupero del wallet sul dispositivo</i>
+</div>
+
+### 3.4.4.4 Repository Pattern
 Il progetto adotta un'architettura simile al **Repository pattern** dove:
 - La UI non è a conoscenza di come o dove i dati vengano salvati;
-- Le interazioni avvengono tramite **interfacce astratte** `IWalletService` o `ISecureStorage`
+- Le interazioni avvengono tramite **interfacce astratte** `IWalletService` o `ISecureStorage`;
+
 Questa architettura offre dei vantaggi come **disaccoppiamento** e **scalabilità** ma ci permette anche di ottenere una netta separazione tra **dati sensibili** e **metadati**.
 
 # 4 Scelta dell'algoritmo di crittografia
