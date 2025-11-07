@@ -471,6 +471,7 @@ L'applicazione fornisce anche un metodo per eliminare la chiave privata, questo 
 In questa sezione tramite l'utilizzo di **diagrammi di attività** verrà mostrato il ciclo di vita di Wallet e l'interazione tra i vari layer.
 
 **Creazione di un nuovo wallet**
+
 ![Img. ](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/newWallet.png)
 
 <div align="center">
@@ -478,6 +479,7 @@ In questa sezione tramite l'utilizzo di **diagrammi di attività** verrà mostra
 </div>
 
 **Eliminazione totale del wallet**
+
 ![Img.](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/deleteWallet.png)
 
 <div align="center">
@@ -485,6 +487,7 @@ In questa sezione tramite l'utilizzo di **diagrammi di attività** verrà mostra
 </div>
 
 **Eliminazione chiave privata dal wallet**
+
 ![Img.](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/attivita/deletePrivateKeyWallet.png)
 
 <div align="center">
