@@ -717,10 +717,21 @@ Questo tuttavia espone un problema di sicurezza ed è stato pertanto necessario 
 Questo algoritmo è una combinazione di **RSA** e **OAEP** (*schema di padding*) aggiungendo casualità alla cifratura per renderla più sicura. Protegge da attacchi che potrebbero tentare di decifrare interamente o parzialmente il testo cifrato ora più esposto a causa del doppio messaggio cifrato per il mittente e il destinatario. 
 
 Il **secondo problema** è che se RSA se non trattato è debole in quanto un utente malevolo potrebbe scrivere al posto del mittente in quanto RSA cripta i messaggi attraverso chiavi accessibili a chiunque. Quest'ultimo si può risolvere in 2 modi:
+
 1. **Il primo e non utilizzato**: Dove Alice invia a Bob un testo criptato con la chiave privata di Alice e la chiave pubblica di Bob. Che richiede un doppia decodifica per i 2 messaggi andando a inefficiare la velocità di trasferimento e di decriptazione. In quanto Bob per leggere il testo inviato da Alice dovrebbe decodificarlo usando la propria chiave privata e la chiave pubblica di Alice.
+
 2. **Il secondo**: Arginando il problema facendo che ogni chat e chatroom sia costituita da soli utenti che possidedono una determinata chiave univoca e che questa sia associata al loro Unique user Id. 
 
 Nel progetto è stata adottata la seconda soluzione per arginare il problema in quanto ritengo che l'invio di un solo messaggio e la decodifica di questi 2 campi possa influenzare sulle performance del programma. 
 
 
 # 5 Modulo Nfc
+Uno degli obiettivi da compiere era l'utilizzo dello scan dei documenti attraverso il chip RFID dei documenti.
+Ho implementato ciò tramite la libreria di [flutter_nfc_kit](https://pub.dev/packages/flutter_nfc_kit) che consente la lettura e la scrittura sui tag nfc.
+
+## 5.1 Problemi 
+La lettura di alcuni documenti digitali legali è protetta da alcuni protocolli che ne consentono la lettura di certi dati solo tramite l'utilizzo di alcune e specifiche librerie offerte dallo stato. Lascio qui un [github](https://github.com/italia/cieid-android-sdk?tab=readme-ov-file) di approfondimento, e lascio anche un [pdf](https://github.com/SerpenTaki/key_wallet_app/blob/main/Diagrammi/cie-manuale-tecnico-docs.pdf).
+
+
+## 5.2 Soluzione
+In ogni caso pur di garantire una sorta di associazione a basso livello, e la costruzione di un poc per leggere i tag nfc del telefono sono riuscito a individuare che i documenti ufficiali possiedono un campo dati `hBytes` che rappresenta un univoco. 
