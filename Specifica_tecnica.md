@@ -66,7 +66,7 @@ Alcune funzionalità di firebase risultano essere a pagamento, e il modello di p
 `firebase_auth`| 6.1.0 | Un plugin Flutter per utilizzare il API di autenticazione Firebase.
 `cloud_firestore` | 6.0.2 | Un plugin Flutter per utilizzare il API di Cloud Firestore
 `uuid`| 4.5.1 | Per la generazione di Unique User ID (Importata direttamente da `firebase_auth`)
-`pointycastele`| 3.9.1 | Un plugin dart per la crittografia, porting della libereia di Bouncy Castle da Java
+`pointycastle`| 4.0.0 | Un plugin dart per la crittografia, porting della libereia di Bouncy Castle da Java
 `convert`| 3.1.2 | Plugin per la conversione tra diverse rappresentazione di dati
 `provider`| 6.1.5+1 | Plugin per gestire lo State Management rendendo più facile la modifica dello stato
 `flutter_secure_storage` | 10.0.0-beta.4 | Un plugin per archiviare i dati in una archivio sicuro, [keychain](https://developer.apple.com/documentation/security/keychain-services#//apple_ref/doc/uid/TP30000897-CH203-TP1) su iOS e [keystore](https://developer.android.com/privacy-and-security/keystore?hl=it) su android.
@@ -75,6 +75,12 @@ Alcune funzionalità di firebase risultano essere a pagamento, e il modello di p
 `ndef`| 0.3.4 | Plugin importato da `flutter_nfc_kit`che consente di codificare e decodificare i record NDEF (Near Field Communication Data Exchange Format) usato per scambiare i dati tramite NFC
 `flutter_colorpicker` | 1.1.0 | Plugin usato per il dialog di scelta del colore
 
+### 2.3.3 Plugin Test
+**Nome** | **Versione**
+---|---
+`fake_cloud_firestore` | 4.0.0
+`mockito` | 5.4.4
+`build_runner`| 2.4.7
 
 # 3 Architettura
 ## 3.1 Introduzione all'architettura
@@ -510,12 +516,211 @@ Il progetto adotta un'architettura simile al **Repository pattern** dove:
 Questa architettura offre dei vantaggi come **disaccoppiamento** e **scalabilità** ma ci permette anche di ottenere una netta separazione tra **dati sensibili** e **metadati**.
 
 # 4 Scelta dell'algoritmo di crittografia
+In questa sezione si espongono vari algoritmi di crittografia e si discute sui rischi di ognuno.
+ Per molti esempi faremo riferimento a due attori: *Alice* e *Bob* che simulano i due utenti che vogliono scambiarsi un messaggio.
+## 4.1 Crittografia end-to-end
+È un sistema di comunicazione cifrata nel quale solo le persone che stanno comunicando possono leggere i messaggi. Nei sistemi di chat i messaggi passano attraverso intermediari quindi terze parti, la crittografia **end-to-end** evita che questi messaggi tra due persone possano essere letti o modificati.
+### 4.1.1 Perchè necessitiamo di un database per il flusso di conversazioni?
+Nel progetto le conversazioni vengono salvate in firebase nel documento *chat_rooms* questo avviene per i seguenti motivi:
+
+1. Evitare che la memoria del dispositivo dopo l'utilizzo intenso di una chat possa riempirsi.
+2. Recuperare le conversazioni successivamente anche se si cambia dispositivo.
+3. Dimostrare agli *stakeholders* che le conversazioni vengono criptate e decriptate con successo. 
+
+## 4.2 Algoritmi di crittografia simmetrica
+In questo caso i nostri due interlocutori *Alice* e *Bob* si mettono in accordo sulla scelta di una chiave comune con la quale cifrare e decifrare il messaggio, *Alice* riesce a mandare il messaggio a *Bob* e *Bob* riesce a decifrarlo senza problemi in quanto decifrare un messaggio richiede la stessa chiave usata per cifrarlo.
+### 4.2.1 Vantaggi
+Sono molto buoni per la crittografia di massa, in quanto la dimensione della chiave è minore, quindi lo spazio occupato è minore e la trasmissione è più veloce. 
+### 4.2.2 Svantaggi
+La distribuzione della chiave deve avvenire in modo sicuro se nello scambio tra ricevente e destinatario la chiave è intercettata viene compromessa la sicurezza dei dati che vengono criptati.
+
+## 4.3 Algoritmi di crittografia asimmetrica
+In questo genere di algoritmi a ogni attore coinvolto nella comunicazione viene assegnata una coppia di chiavi:
+- La **chiave pubblica** che deve essere distribuita
+- La **chiave privata** che è personale e segreta. 
+### 4.3.1 Scambio di chiavi Diffie-Hellman
+In questo protocollo *Alice* e *Bob* si accordano di usare un numero primo $p=23$ e la base $g=5$. 
+
+1. Alice sceglie un numero segreto $a=6$ da mandare a Bob $A=g^a mod p$.
+2. Bob sceglie un numero segreto $b=15$ e lo manda a Alice $B=g^b mod p$.
+3. Alice calcola $K_A = (g^b mod p)^a mod p = B^a mod p$.
+4. Bob calcola $K_B = (g^a mod p)^b mod p = A^b mod p$.
+5. Alice e bob hanno lo stesso risultato perchè $g^{ab} = g^{ba}$.
+
+*I valori di $a,b,g^{ab} e g^{ba}$ sono tutti segreti*.
+
+Nell'esempio sopra fornito i valori dati ai numeri sono molto molto piccoli, infatti sarebbe facile trovare tramite un attacco di forza bruta tutti i possibili valori di $g^{ab} mod p$.
+
+### 4.3.2 Algoritmo RSA (*Rivest, Shamir, Adleman*)
+In questo protocollo *Alice* vuole inviare un messaggio a *Bob* senza che nessun altro possa leggerlo, Alice pertanto cercherà la chiave pubblica di Bob e cifrerà il suo messaggio. Bob successivamente tramite la sua chiave privata sarà anche l'unico a poter decifrare il messaggio.
+
+Questo ci mette sotto 2 problemi principali:
+1. Alice non ha la chiave privata di Bob non è in grado di leggere il messaggio che lei stessa ha cifrato;
+2. Bob potrebbe aver ricevuto il messaggio da chiunque anche non da Alice;
+
+## 4.4 La classe CryptoUtils
+La classe CryptoUtils contiene tutti i metodi utilizzati per la generazione delle chiavi il loro parsing e tramite gli strumenti offerti dalla libreria [pointycastle](https://pub.dev/packages/pointycastle) per crittografare e decrittografare un messaggio.
+
+### 4.4.1 Generazione sicura delle chiavi
+```Dart
+SecureRandom getSecureRandom() {
+    final secureRandom = FortunaRandom(); 
+    final seed = Uint8List(32);
+    final random = Random.secure();
+    for (int i = 0; i < seed.length; i++) {
+      seed[i] = random.nextInt(256);
+    }
+    secureRandom.seed(KeyParameter(seed)); 
+    return secureRandom;
+  }
+```
+La generazione della coppia di chiavi RSA inizia con l'implementazione di un generatore di numeri pseudo-casuali sicuro basato su `FortunaRandom`, che utilizza internamente il motore AES. Il processo prevede la creazione di un seed di 32 byte popolato con numeri casuali tra 0 e 255, ottenuti dal generatore di numeri casuali crittograficamente sicuro del sistema operativo (`Random.secure()`). Questo seed viene poi utilizzato per inizializzare `FortunaRandom`, garantendo una fonte di entropia adeguata per la generazione delle chiavi.
+
+### 4.4.2 La generazione della coppia di chiavi
+```Dart
+AsymmetricKeyPair<PublicKey, PrivateKey> generateRSAkeyPair(SecureRandom secureRandom) {
+    final keyGen = RSAKeyGenerator();
+    keyGen.init(ParametersWithRandom(RSAKeyGeneratorParameters(BigInt.parse('65537'), 2048, 64),
+secureRandom,));
+    return keyGen.generateKeyPair();
+  }
+```
+Il generatore di chiavi RSA viene inizializzato con i seguenti parametri:
+
+- **Esponente pubblico**: `65537` (0x10001) - Un valore standard comunemente usato come esponente pubblico RSA per ragioni di efficienza e sicurezza
+- **Lunghezza chiave**: `2048 bit` - Fornisce un livello di sicurezza adeguato secondo gli standard attuali
+- **Test di primalità**: `64` iterazioni - Per generare i numeri primi p e q con alta probabilità statistica di essere effettivamente primi
+
+Il generatore produce una coppia di chiavi (pubblica/privata) utilizzando questi parametri e il generatore di numeri casuali sicuro precedentemente inizializzato. La lunghezza di 2048 bit offre un buon compromesso tra sicurezza e performance per l'uso generale.
+
+### 4.4.3 Encrypt / Decrypt
+```Dart
+Future<String?> rsaEncryptBase64(String plainText, RSAPublicKey publicKey) async {
+    final engine = OAEPEncoding(RSAEngine());
+    engine.init(true, PublicKeyParameter<RSAPublicKey>(publicKey));
+    try {
+      final encrypted = engine.process(Uint8List.fromList(utf8.encode(plainText)));
+      return base64Encode(encrypted);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<String?> rsaDecryptBase64(String cipherText, RSAPrivateKey privateKey) async {
+    final engine = OAEPEncoding(RSAEngine());
+    engine.init(false, PrivateKeyParameter<RSAPrivateKey>(privateKey));
+    try {
+      final decrypted = engine.process(base64Decode(cipherText));
+      return utf8.decode(decrypted);
+    } catch (e) {
+      return "Messaggio non decodificabile";
+    }
+  }
+```
+I messaggi vengono criptati e criptati grazie a queste 2 funzioni che per quanto inverse sono molto simili. La prima prende come parametri il testo in chiaro e la chiave pubblica del destinatario e lo codifica, dopodichè prima che venga restituita al `chat_service` il messaggio viene anche codificato in base64.
+
+### 4.4.4 Mitigazione problemi di RSA
+Come già accennato nel documento RSA nonostante rappresenti uno degli algoritmi ancora oggi più sicuri e utilizzati mostra numerose sfide nella creazione e uso per una chat tra 2 utenti.
+
+Di seguito mostro la porzione di codice necessaria alla spiegazione:
+```Dart
+//File chat_service.dart
+Future<void> sendMessage(Wallet receiverWallet, Wallet senderWallet, String message,) async {
+    if (message.trim().isEmpty) {
+      return;
+    }
+
+    final cryptoUtils = CryptoUtils();
+    final String currentUserId = _auth.currentUser!.uid;
+    final Timestamp timestamp = Timestamp.now();
+
+    final RSAPublicKey receiverKey = cryptoUtils.parsePublicKeyFromJsonString(receiverWallet.publicKey,);
+    final encryptedForReceiver = await cryptoUtils.rsaEncryptBase64(message, receiverKey,);
+    final RSAPublicKey senderKey = cryptoUtils.parsePublicKeyFromJsonString(senderWallet.publicKey,);
+    final encryptedForSender = await cryptoUtils.rsaEncryptBase64(message, senderKey,);
+
+    final newMessage = Message(
+      senderUserId: currentUserId,
+      senderWalletId: senderWallet.id,
+      receiverWalletId: receiverWallet.id,
+      messageForReceiver: encryptedForReceiver!,
+      messageForSender: encryptedForSender!,
+      timestamp: timestamp,
+    );
+
+    List<String> chatId = [
+      senderWallet.localKeyIdentifier,
+      receiverWallet.localKeyIdentifier,
+    ];
+    chatId.sort();
+    String chatRoomId = chatId.join("_");
+
+    final chatRoomDocRef = _firestore.collection("chat_rooms").doc(chatRoomId);
+
+    // Esegui la scrittura del messaggio e l'aggiornamento della chat room in un batch per atomicità
+    final batch = _firestore.batch();
+    final messageRef = chatRoomDocRef.collection("messages").doc();
+    batch.set(messageRef, newMessage.toMap());
+    batch.update(chatRoomDocRef, {'last_updated': timestamp});
+    await batch.commit();
+  }
+//////////////
+//File build_message_list.dart
+ Widget _buildMessageItem(DocumentSnapshot doc, BuildContext context) {
+    Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    bool isCurrentUser = data['senderWalletId'] == senderWallet.id;
+    final chatService = context.read<IChatService>();
+
+    return FutureBuilder<String?>(
+      future: chatService.translateMessage(isCurrentUser? data['messageForSender'] : data['messageForReceiver'], senderWallet,),
+      builder: (context, snapshot) {
+        final text = snapshot.data ?? "[Errore decriptazione]";
+        return _buildBubble(text, isCurrentUser);
+      },
+    );
+  }
+  //...
+////////
+//File chat_service.dart
+//..
+ Future<String?> translateMessage(String message, Wallet wallet) async {
+    final CryptoUtils cryptoUtils = CryptoUtils();
+    final walletPrivateKeyJson = await _secureStorage.readSecureData(
+      wallet.localKeyIdentifier,
+    );
+    if (walletPrivateKeyJson == null) return "[ERRORE: nessuna chiave trovata]";
+
+    final RSAPrivateKey receiverKey = cryptoUtils.parsePrivateKeyFromJsonString(
+      walletPrivateKeyJson,
+    );
+
+    try {
+      final decryptedMessage = await cryptoUtils.rsaDecryptBase64(
+        message,
+        receiverKey,
+      );
+
+      if (decryptedMessage == null || decryptedMessage.isEmpty) {
+        return "[Vuoto dopo decriptazione]";
+      }
+      return decryptedMessage;
+    } catch (e) {
+      return "[Errore decriptazione: $e]";
+    }
+  }
+  //...
+```
+Il **primo problema** è il fatto che RSA limita la visione del messagio in chiaro solo al destinatario designato. Solo lui infatti possiede la propria chiave privata rendendo impossibile al mittente di crittografare a sua volta ciò che lui stesso ha scritto. Pertanto è stato necessario arginare il problema attraverso la costruzione di una classe di messaggi che contenga non uno ma ben due campi il primo designato al messaggio criptato tramite la chiave pubblica del destinatario e il secondo criptato tramite la chiave pubblica del mittente.
+
+Questo tuttavia espone un problema di sicurezza ed è stato pertanto necessario modificare il precedente algoritmo RSA scelto con un [`RSAOAEP`](https://it.wikipedia.org/wiki/Optimal_Asymmetric_Encryption_Padding).
+
+Questo algoritmo è una combinazione di **RSA** e **OAEP** (*schema di padding*) aggiungendo casualità alla cifratura per renderla più sicura. Protegge da attacchi che potrebbero tentare di decifrare interamente o parzialmente il testo cifrato ora più esposto a causa del doppio messaggio cifrato per il mittente e il destinatario. 
+
+Il **secondo problema** è che se RSA se non trattato è debole in quanto un utente malevolo potrebbe scrivere al posto del mittente in quanto RSA cripta i messaggi attraverso chiavi accessibili a chiunque. Quest'ultimo si può risolvere in 2 modi:
+1. **Il primo e non utilizzato**: Dove Alice invia a Bob un testo criptato con la chiave privata di Alice e la chiave pubblica di Bob. Che richiede un doppia decodifica per i 2 messaggi andando a inefficiare la velocità di trasferimento e di decriptazione. In quanto Bob per leggere il testo inviato da Alice dovrebbe decodificarlo usando la propria chiave privata e la chiave pubblica di Alice.
+2. **Il secondo**: Arginando il problema facendo che ogni chat e chatroom sia costituita da soli utenti che possidedono una determinata chiave univoca e che questa sia associata al loro Unique user Id. 
+
+Nel progetto è stata adottata la seconda soluzione per arginare il problema in quanto ritengo che l'invio di un solo messaggio e la decodifica di questi 2 campi possa influenzare sulle performance del programma. 
+
 
 # 5 Modulo Nfc
-
-# 6 Tracciamento dei requisiti
-## 6.1 Tracciamento dei requisiti funzionali
-## 6.2 Tracciamento dei requisiti di vincolo
-## 6.3 Tracciamento dei requisiti di qualità
-## 6.4 Soddisfazione totale dei requisiti
-
