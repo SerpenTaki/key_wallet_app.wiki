@@ -410,7 +410,12 @@ Questa configurazione permette di:
 - **Semplificare** la sostituzione dei servizi;
 
 ### 3.4.3.3 Progettazione del livello di logica;
-*Inserisci diagramma*
+![Img diagramma delle classi](https://raw.githubusercontent.com/SerpenTaki/key_wallet_app/refs/heads/main/Diagrammi/Classi/ServiceLayer.png)
+
+<div align="center">
+<i>Img diagramma delle classi del livello di logica</i>
+</div>
+
 
 ### 3.4.4 Strato di persistenza (**data layer**)
 Lo **strato di persistenza** è responsabile della gestione, memorizzazione e recupero dei dati dell'applicazione.
